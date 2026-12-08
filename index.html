@@ -3,2910 +3,1414 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DilutionXpert | Pharmaceutical Research Suite</title>
 
-<title>DrugXpert AI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:Arial,Helvetica,sans-serif;
+:root {
+ --navy:#102b46;
+ --teal:#087e8b;
+ --cyan:#16a6a6;
+ --bg:#f3f7fb;
+ --white:#ffffff;
+ --text:#20364a;
+ --muted:#718096;
+ --border:#dce5ed;
 }
-
-body{
-    background:#f4f7fb;
-    color:#172033;
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
 }
-
-button{
-    cursor:pointer;
-    border:none;
+header {
+ background:linear-gradient(120deg,#102b46,#087e8b);
+ color:white;
+ padding:23px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
 }
-
-.app{
-    display:flex;
-    min-height:100vh;
+.brand {display:flex;align-items:center;gap:14px}
+.logo {
+ width:60px;
+ height:60px;
+ border:2px solid #7de3dc;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:31px;
+ background:#ffffff18;
 }
-
-/* SIDEBAR */
-.sidebar{
-    width:250px;
-    background:#101828;
-    color:white;
-    padding:24px 18px;
-    position:fixed;
-    top:0;
-    left:0;
-    bottom:0;
+.brand h1 {margin:0;font-size:27px;letter-spacing:.4px}
+.brand p {margin:5px 0 0;font-size:12px;color:#d5f2f2}
+.header-tag {text-align:right;font-size:12px;color:#d7eeee;line-height:1.7}
+.container {max-width:1200px;margin:28px auto;padding:0 18px}
+.welcome {
+ background:white;
+ border-radius:16px;
+ padding:25px;
+ box-shadow:0 5px 22px #163c5810;
+ margin-bottom:22px;
 }
-
-.logo{
-    font-size:23px;
-    font-weight:bold;
-    margin-bottom:8px;
+.welcome h2 {margin:0 0 8px;color:var(--navy)}
+.welcome p {color:var(--muted);line-height:1.6}
+.steps {display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.step {
+ background:#eaf5f6;
+ color:#087e8b;
+ padding:9px 13px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
 }
-
-.logo span{
-    color:#35c98b;
+.tabs {display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button {
+ background:#e3ebf2;
+ color:#334d62;
+ border:0;
+ padding:13px 17px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
 }
-
-.logo-sub{
-    color:#98a2b3;
-    font-size:12px;
-    margin-bottom:35px;
+.tabs button.active {background:var(--teal);color:white}
+.panel {
+ display:none;
+ background:white;
+ border-radius:15px;
+ padding:25px;
+ box-shadow:0 5px 22px #163c5810;
 }
-
-.nav-title{
-    color:#667085;
-    font-size:11px;
-    font-weight:bold;
-    margin:18px 10px 10px;
-    text-transform:uppercase;
+.panel.active {display:block}
+h2 {color:var(--navy);margin-top:0}
+h3 {color:var(--teal);margin-top:25px}
+p {line-height:1.55}
+label {display:block;font-size:13px;font-weight:bold;margin:12px 0 7px}
+input,select,textarea {
+ width:100%;
+ padding:12px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ font-size:14px;
+ background:white;
+ color:var(--text);
 }
-
-.nav-btn{
-    width:100%;
-    padding:13px 14px;
-    margin-bottom:7px;
-    background:transparent;
-    color:#d0d5dd;
-    text-align:left;
-    border-radius:8px;
-    font-size:14px;
+textarea {min-height:105px;resize:vertical}
+input:focus,select:focus,textarea:focus {
+ outline:2px solid #b3e4e4;
+ border-color:var(--teal);
 }
-
-.nav-btn:hover,
-.nav-btn.active{
-    background:#1d2939;
-    color:#35c98b;
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:14px;
 }
-
-/* MAIN */
-.main{
-    margin-left:250px;
-    width:calc(100% - 250px);
+.btn {
+ background:var(--teal);
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:14px;
 }
-
-.topbar{
-    background:white;
-    padding:20px 30px;
-    border-bottom:1px solid #e4e7ec;
+.btn:hover {background:#066773}
+.btn.secondary {background:#e7f1f5;color:var(--navy)}
+.btn.dark {background:var(--navy)}
+.result {
+ margin-top:16px;
+ padding:17px;
+ background:#eaf7f7;
+ border-left:4px solid var(--teal);
+ border-radius:7px;
+ line-height:1.8;
 }
-
-.topbar h1{
-    font-size:24px;
+.warning {
+ background:#fff7e8;
+ border-left:4px solid #e3a12a;
+ padding:14px;
+ margin-top:15px;
+ border-radius:6px;
+ line-height:1.6;
 }
-
-.topbar p{
-    color:#667085;
-    margin-top:5px;
-    font-size:13px;
-}
-
-.content{
-    padding:30px;
-}
-
-/* PAGE */
-.page{
-    display:none;
-}
-
-.page.active{
-    display:block;
-}
-
-/* CARDS */
-.card{
-    background:white;
-    border:1px solid #e4e7ec;
-    border-radius:12px;
-    padding:22px;
-    margin-bottom:22px;
-    box-shadow:0 2px 8px rgba(16,24,40,.04);
-}
-
-.card-title{
-    font-size:17px;
-    font-weight:bold;
-    margin-bottom:6px;
-}
-
-.card-subtitle{
-    color:#667085;
-    font-size:13px;
-    margin-bottom:20px;
-}
-
-/* GRID */
-.grid-2{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
-}
-
-.grid-3{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-}
-
-@media(max-width:900px){
-    .sidebar{
-        position:relative;
-        width:100%;
-        min-height:auto;
-    }
-
-    .main{
-        margin-left:0;
-        width:100%;
-    }
-
-    .app{
-        display:block;
-    }
-
-    .grid-2,
-    .grid-3{
-        grid-template-columns:1fr;
-    }
-}
-
-/* FORM */
-label{
-    display:block;
-    font-size:12px;
-    font-weight:bold;
-    color:#344054;
-    margin-bottom:7px;
-}
-
-input,
-select{
-    width:100%;
-    padding:12px;
-    border:1px solid #d0d5dd;
-    border-radius:7px;
-    outline:none;
-    background:white;
-}
-
-input:focus,
-select:focus{
-    border-color:#35c98b;
-    box-shadow:0 0 0 3px rgba(53,201,139,.12);
-}
-
-.form-group{
-    margin-bottom:16px;
-}
-
-/* BUTTONS */
-.btn{
-    padding:11px 18px;
-    border-radius:7px;
-    font-weight:bold;
-    font-size:13px;
-}
-
-.btn-primary{
-    background:#12b76a;
-    color:white;
-}
-
-.btn-primary:hover{
-    background:#039855;
-}
-
-.btn-secondary{
-    background:#eef2f6;
-    color:#344054;
-}
-
-.btn-danger{
-    background:#fee4e2;
-    color:#b42318;
-}
-
-.btn-warning{
-    background:#fff4cc;
-    color:#7a5a00;
-}
-
-/* HSP BOX */
-.hsp-box{
-    background:#f8fafc;
-    border:1px solid #e4e7ec;
-    border-radius:9px;
-    padding:15px;
-    text-align:center;
-}
-
-.hsp-label{
-    font-size:11px;
-    color:#667085;
-    margin-bottom:6px;
-}
-
-.hsp-value{
-    font-size:22px;
-    font-weight:bold;
-    color:#101828;
-}
-
-.unit{
-    font-size:11px;
-    color:#667085;
-}
-
-/* CALCULATOR */
-.calc-result{
-    display:none;
-    margin-top:20px;
-    padding:22px;
-    border-radius:10px;
-    background:#ecfdf3;
-    border:1px solid #abefc6;
-}
-
-.ra-number{
-    font-size:36px;
-    font-weight:bold;
-    color:#067647;
-}
-
-.compatibility{
-    font-weight:bold;
-    margin-top:5px;
-}
-
-/* TABLE */
-.table-wrap{
-    overflow:auto;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-    min-width:650px;
-}
-
-th{
-    background:#f2f4f7;
-    padding:12px;
-    text-align:left;
-    font-size:12px;
-}
-
-td{
-    padding:12px;
-    border-bottom:1px solid #eaecf0;
-    font-size:13px;
-}
-
-.rank{
-    font-weight:bold;
-}
-
-.rank-1{
-    color:#067647;
-}
-
-/* ADMIN */
-.admin-login{
-    max-width:450px;
-    margin:50px auto;
-}
-
-.admin-panel{
-    display:none;
-}
-
-.admin-tabs{
-    display:flex;
-    gap:10px;
-    margin-bottom:20px;
-}
-
-.admin-tab{
-    padding:10px 18px;
-    border-radius:7px;
-    background:#eef2f6;
-}
-
-.admin-tab.active{
-    background:#101828;
-    color:white;
-}
-
-.admin-section{
-    display:none;
-}
-
-.admin-section.active{
-    display:block;
-}
-
-.message{
-    margin-top:12px;
-    font-size:13px;
-    font-weight:bold;
-}
-
-.success{
-    color:#067647;
-}
-
-.error{
-    color:#b42318;
-}
-
-/* ABOUT */
-.about-box{
-    line-height:1.7;
-    color:#475467;
-}
-
-.info{
-    background:#f2f4f7;
-    border-left:4px solid #12b76a;
-    padding:15px;
-    margin-top:15px;
-    border-radius:5px;
+.muted {color:var(--muted);font-size:12px}
+hr {border:0;border-top:1px solid var(--border);margin:27px 0}
+.table-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+th,td {padding:10px;border:1px solid var(--border);text-align:center}
+th {background:#eaf2f7;color:var(--navy)}
+.table-wrap input {min-width:85px}
+.actions {display:flex;gap:9px;flex-wrap:wrap}
+#chartArea {display:none;margin-top:25px}
+.chart-box {height:460px;position:relative;margin-top:15px}
+footer {text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:600px) {
+ header {padding:20px}
+ .brand h1 {font-size:22px}
+ .header-tag {text-align:left}
+ .panel {padding:16px}
+ .chart-box {height:350px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-
-    <div class="logo">
-        Drug<span>Xpert</span> AI
-    </div>
-
-    <div class="logo-sub">
-        Intelligent Pharmaceutical Research Platform
-    </div>
-
-    <div class="nav-title">MAIN</div>
-
-    <!-- HSP -->
-    <button class="nav-btn active"
-            id="hspNav"
-            onclick="showPage('hspPage',this)">
-        HSP Compatibility
-    </button>
-
-    <!-- COMBINED SOLUBILITY -->
-    <button class="nav-btn"
-            onclick="window.location.href='combined-solubility.html'">
-        Combined Solubility Predictor
-    </button>
-
-    <!-- COMPATIBLE SOLVENTS -->
-    <button class="nav-btn"
-            onclick="window.location.href='compatible-solvents.html'">
-        Compatible Solvents for Polymer
-    </button>
-
-    <!-- ADMIN -->
-    <button class="nav-btn"
-            id="adminNav"
-            onclick="showPage('adminPage',this)">
-        Admin Control
-    </button>
-
-    <!-- ABOUT -->
-    <button class="nav-btn"
-            onclick="showPage('aboutPage',this)">
-        About
-    </button>
-
-</aside>
-
-<!-- MAIN -->
-<main class="main">
-
-<header class="topbar">
-
-    <h1 id="pageTitle">
-        HSP Based Polymer Compatibility
-    </h1>
-
-    <p id="pageSubtitle">
-        Hansen Solubility Parameter based compatibility screening
-    </p>
-
+<header>
+ <div class="brand">
+  <div class="logo">⚗</div>
+  <div>
+   <h1>DilutionXpert</h1>
+   <p>Advanced Pharmaceutical Dilution &amp; UV Analysis Software</p>
+  </div>
+ </div>
+ <div class="header-tag">
+  SMART DILUTION<br>
+  PRECISE ANALYSIS<br>
+  RELIABLE RESEARCH
+ </div>
 </header>
 
-<div class="content">
-
-<!-- ================= HSP PAGE ================= -->
-
-<section id="hspPage" class="page active">
-
-    <!-- DRUG + POLYMER -->
-    <div class="grid-2">
-
-        <!-- DRUG -->
-        <div class="card">
-
-            <div class="card-title">
-                Select Drug
-            </div>
-
-            <div class="card-subtitle">
-                Search and select a drug from the database
-            </div>
-
-            <div class="form-group">
-
-                <label>Drug Search</label>
-
-                <input
-                    id="drugSearch"
-                    type="text"
-                    placeholder="Search drug..."
-                    oninput="searchDrug()">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Drug</label>
-
-                <select
-                    id="drugSelect"
-                    onchange="selectDrug()">
-
-                    <option value="">
-                        Select Drug
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="grid-3">
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δD</div>
-                    <div class="hsp-value" id="drugD">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δP</div>
-                    <div class="hsp-value" id="drugP">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δH</div>
-                    <div class="hsp-value" id="drugH">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- POLYMER -->
-        <div class="card">
-
-            <div class="card-title">
-                Select Polymer
-            </div>
-
-            <div class="card-subtitle">
-                Search and select a polymer from the database
-            </div>
-
-            <div class="form-group">
-
-                <label>Polymer Search</label>
-
-                <input
-                    id="polymerSearch"
-                    type="text"
-                    placeholder="Search polymer..."
-                    oninput="searchPolymer()">
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Polymer</label>
-
-                <select
-                    id="polymerSelect"
-                    onchange="selectPolymer()">
-
-                    <option value="">
-                        Select Polymer
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="grid-3">
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δD</div>
-                    <div class="hsp-value" id="polyD">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δP</div>
-                    <div class="hsp-value" id="polyP">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-                <div class="hsp-box">
-                    <div class="hsp-label">δH</div>
-                    <div class="hsp-value" id="polyH">-</div>
-                    <div class="unit">MPa½</div>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- CALCULATOR -->
-
-    <div class="card">
-
-        <div class="card-title">
-            HSP Ra Calculator
-        </div>
-
-        <div class="card-subtitle">
-            Hansen distance between selected drug and polymer
-        </div>
-
-        <div class="grid-2">
-
-            <div class="form-group">
-
-                <label>
-                    Selected Drug
-                </label>
-
-                <select id="calcDrug">
-
-                    <option value="">
-                        Select Drug
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="form-group">
-
-                <label>
-                    Selected Polymer
-                </label>
-
-                <select id="calcPolymer">
-
-                    <option value="">
-                        Select Polymer
-                    </option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-        <button
-            class="btn btn-primary"
-            onclick="calculateRa()">
-
-            Calculate HSP Ra
-
-        </button>
-
-
-        <div
-            id="calcResult"
-            class="calc-result">
-
-            <div class="hsp-label">
-                Hansen Solubility Parameter Distance
-            </div>
-
-            <div
-                id="raValue"
-                class="ra-number">
-
-                -
-
-            </div>
-
-            <div
-                id="compatibilityText"
-                class="compatibility">
-
-                -
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- RANKING -->
-
-    <div class="card">
-
-        <div class="card-title">
-            Polymer Compatibility Ranking
-        </div>
-
-        <div class="card-subtitle">
-            Rank polymers according to HSP Ra
-        </div>
-
-        <div class="form-group">
-
-            <label>
-                Select Drug for Ranking
-            </label>
-
-            <select
-                id="rankingDrug"
-                onchange="generateRanking()">
-
-                <option value="">
-                    Select Drug
-                </option>
-
-            </select>
-
-        </div>
-
-        <div class="table-wrap">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Rank
-                        </th>
-
-                        <th>
-                            Polymer
-                        </th>
-
-                        <th>
-                            δD
-                        </th>
-
-                        <th>
-                            δP
-                        </th>
-
-                        <th>
-                            δH
-                        </th>
-
-                        <th>
-                            Ra
-                        </th>
-
-                        <th>
-                            Compatibility
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody
-                    id="rankingTable">
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= ADMIN PAGE ================= -->
-
-<section
-    id="adminPage"
-    class="page">
-
-    <!-- LOGIN -->
-
-    <div
-        id="adminLogin"
-        class="card admin-login">
-
-        <div class="card-title">
-            Admin Control
-        </div>
-
-        <div class="card-subtitle">
-            Login to manage DrugXpert AI databases
-        </div>
-
-        <div class="form-group">
-
-            <label>
-                Username
-            </label>
-
-            <input
-                id="adminUsername"
-                type="text"
-                placeholder="Enter username">
-
-        </div>
-
-        <div class="form-group">
-
-            <label>
-                Password
-            </label>
-
-            <input
-                id="adminPassword"
-                type="password"
-                placeholder="Enter password">
-
-        </div>
-
-        <button
-            class="btn btn-primary"
-            onclick="adminLogin()">
-
-            Login
-
-        </button>
-
-        <div
-            id="loginMessage"
-            class="message">
-
-        </div>
-
-    </div>
-
-
-    <!-- ADMIN PANEL -->
-
-    <div
-        id="adminPanel"
-        class="admin-panel">
-
-        <div class="card">
-
-            <div class="card-title">
-                Database Administration
-            </div>
-
-            <div class="card-subtitle">
-                Manage drugs and polymers used in HSP compatibility analysis
-            </div>
-
-            <div class="admin-tabs">
-
-                <button
-                    class="admin-tab active"
-                    onclick="showAdminSection('drugAdmin',this)">
-
-                    Drug Database
-
-                </button>
-
-                <button
-                    class="admin-tab"
-                    onclick="showAdminSection('polymerAdmin',this)">
-
-                    Polymer Database
-
-                </button>
-
-                <button
-                    class="admin-tab"
-                    onclick="adminLogout()">
-
-                    Logout
-
-                </button>
-
-            </div>
-
-
-            <!-- DRUG ADMIN -->
-
-            <div
-                id="drugAdmin"
-                class="admin-section active">
-
-                <div class="grid-2">
-
-                    <div>
-
-                        <div class="card-title">
-                            Add / Update Drug
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                Drug Name
-                            </label>
-
-                            <input
-                                id="newDrugName"
-                                type="text"
-                                placeholder="Drug name">
-
-                        </div>
-
-                        <div class="grid-3">
-
-                            <div class="form-group">
-
-                                <label>
-                                    δD
-                                </label>
-
-                                <input
-                                    id="newDrugD"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label>
-                                    δP
-                                </label>
-
-                                <input
-                                    id="newDrugP"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label>
-                                    δH
-                                </label>
-
-                                <input
-                                    id="newDrugH"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                        </div>
-
-                        <button
-                            class="btn btn-primary"
-                            onclick="addDrug()">
-
-                            Add / Update Drug
-
-                        </button>
-
-                        <div
-                            id="drugMessage"
-                            class="message">
-
-                        </div>
-
-                    </div>
-
-
-                    <div>
-
-                        <div class="card-title">
-                            Drug Database
-                        </div>
-
-                        <div class="table-wrap">
-
-                            <table>
-
-                                <thead>
-
-                                    <tr>
-
-                                        <th>
-                                            Drug
-                                        </th>
-
-                                        <th>
-                                            δD
-                                        </th>
-
-                                        <th>
-                                            δP
-                                        </th>
-
-                                        <th>
-                                            δH
-                                        </th>
-
-                                        <th>
-                                            Total HSP
-                                        </th>
-
-                                        <th>
-                                            Action
-                                        </th>
-
-                                    </tr>
-
-                                </thead>
-
-                                <tbody
-                                    id="drugAdminTable">
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- POLYMER ADMIN -->
-
-            <div
-                id="polymerAdmin"
-                class="admin-section">
-
-                <div class="grid-2">
-
-                    <div>
-
-                        <div class="card-title">
-                            Add / Update Polymer
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                Polymer Name
-                            </label>
-
-                            <input
-                                id="newPolymerName"
-                                type="text"
-                                placeholder="Polymer name">
-
-                        </div>
-
-                        <div class="grid-3">
-
-                            <div class="form-group">
-
-                                <label>
-                                    δD
-                                </label>
-
-                                <input
-                                    id="newPolymerD"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label>
-                                    δP
-                                </label>
-
-                                <input
-                                    id="newPolymerP"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label>
-                                    δH
-                                </label>
-
-                                <input
-                                    id="newPolymerH"
-                                    type="number"
-                                    step="0.01">
-
-                            </div>
-
-                        </div>
-
-                        <button
-                            class="btn btn-primary"
-                            onclick="addPolymer()">
-
-                            Add / Update Polymer
-
-                        </button>
-
-                        <div
-                            id="polymerMessage"
-                            class="message">
-
-                        </div>
-
-                    </div>
-
-
-                    <div>
-
-                        <div class="card-title">
-                            Polymer Database
-                        </div>
-
-                        <div class="table-wrap">
-
-                            <table>
-
-                                <thead>
-
-                                    <tr>
-
-                                        <th>
-                                            Polymer
-                                        </th>
-
-                                        <th>
-                                            δD
-                                        </th>
-
-                                        <th>
-                                            δP
-                                        </th>
-
-                                        <th>
-                                            δH
-                                        </th>
-
-                                        <th>
-                                            Total HSP
-                                        </th>
-
-                                        <th>
-                                            Action
-                                        </th>
-
-                                    </tr>
-
-                                </thead>
-
-                                <tbody
-                                    id="polymerAdminTable">
-
-                                </tbody>
-
-                            </table>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ================= ABOUT PAGE ================= -->
-
-<section
-    id="aboutPage"
-    class="page">
-
-    <div class="card">
-
-        <div class="card-title">
-            About DrugXpert AI
-        </div>
-
-        <div class="card-subtitle">
-            Intelligent Pharmaceutical Research Platform
-        </div>
-
-        <div class="about-box">
-
-            <p>
-                DrugXpert AI is a computational pharmaceutical
-                research platform designed to support drug
-                formulation and excipient screening.
-            </p>
-
-            <p style="margin-top:15px;">
-
-                The HSP Compatibility module uses Hansen Solubility
-                Parameters to estimate the compatibility between
-                pharmaceutical drugs and polymers.
-
-            </p>
-
-            <div class="info">
-
-                <b>HSP Compatibility Principle:</b>
-
-                Lower Hansen distance (Ra) indicates closer
-                solubility-parameter matching and potentially
-                better compatibility.
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
+<div class="container">
+
+<div class="welcome">
+ <h2>Welcome to DilutionXpert</h2>
+ <p>Your pharmaceutical research assistant for stock preparation, dilution calculations and UV calibration analysis.</p>
+ <div class="steps">
+  <span class="step">01 · Question Analysis</span>
+  <span class="step">02 · Stock Preparation</span>
+  <span class="step">03 · Dilution Planning</span>
+  <span class="step">04 · UV Calibration</span>
+ </div>
 </div>
 
-</main>
-
+<div class="tabs">
+ <button class="active" data-tab="question">Question Analysis</button>
+ <button data-tab="stock">Stock Preparation &amp; Dilution</button>
+ <button data-tab="uv">UV Calibration Curve</button>
 </div>
 
+<!-- QUESTION ANALYSIS -->
+<section id="question" class="panel active">
+
+ <h2>Tell Us What You Want to Prepare</h2>
+ <p>Enter your pharmaceutical preparation requirement in English. The software will identify supported quantities, units and concentrations. Review the interpretation before proceeding.</p>
+
+ <label>Enter Your Question</label>
+ <textarea id="questionText" placeholder="Example: I want to prepare 10 mg of Deflazacort in 10 mL to make a primary stock of 1000 µg/mL. Then prepare 100 µg/mL secondary stock and 10 µg/mL tertiary stock, each with 10 mL final volume."></textarea>
+
+ <button class="btn" id="analyzeBtn">Analyze My Question</button>
+
+ <div id="analysisResult"></div>
+
+ <div id="continueArea" style="display:none">
+  <button class="btn dark" id="goStock">Let's Make the Stock Solution →</button>
+ </div>
+
+</section>
+
+<!-- STOCK PREPARATION -->
+<section id="stock" class="panel">
+
+ <h2>Stock Preparation &amp; Dilution</h2>
+ <p>Review the values analyzed from your question. You can manually edit every field before calculating.</p>
+
+ <h3>1. Primary Stock Preparation</h3>
+
+ <div class="grid">
+  <div>
+   <label>Drug / Analyte Name</label>
+   <input id="drug" placeholder="e.g. Deflazacort">
+  </div>
+  <div>
+   <label>Drug Quantity</label>
+   <input id="mass" type="number" min="0" step="any">
+  </div>
+  <div>
+   <label>Mass Unit</label>
+   <select id="massUnit">
+    <option value="g">g</option>
+    <option value="mg" selected>mg</option>
+    <option value="ug">µg</option>
+    <option value="ng">ng</option>
+   </select>
+  </div>
+  <div>
+   <label>Final Volume (mL)</label>
+   <input id="primaryVolume" type="number" min="0" step="any" value="10">
+  </div>
+  <div>
+   <label>Target Primary Concentration (µg/mL) - optional</label>
+   <input id="primaryTarget" type="number" min="0" step="any" placeholder="Auto calculated">
+  </div>
+ </div>
+
+ <button class="btn" id="primaryBtn">Calculate Primary Stock</button>
+ <div id="primaryOutput"></div>
+
+ <hr>
+
+ <h3>2. Secondary Stock Preparation</h3>
+ <div class="grid">
+  <div>
+   <label>Source Concentration (µg/mL)</label>
+   <input id="secondaryC1" type="number" step="any" value="1000">
+  </div>
+  <div>
+   <label>Target Concentration (µg/mL)</label>
+   <input id="secondaryC2" type="number" step="any" value="100">
+  </div>
+  <div>
+   <label>Final Volume (mL)</label>
+   <input id="secondaryV2" type="number" step="any" value="10">
+  </div>
+ </div>
+
+ <button class="btn" id="secondaryBtn">Calculate Secondary Stock</button>
+ <div id="secondaryOutput"></div>
+
+ <hr>
+
+ <h3>3. Tertiary Stock Preparation</h3>
+ <div class="grid">
+  <div>
+   <label>Source Concentration (µg/mL)</label>
+   <input id="tertiaryC1" type="number" step="any" value="100">
+  </div>
+  <div>
+   <label>Target Concentration (µg/mL)</label>
+   <input id="tertiaryC2" type="number" step="any" value="10">
+  </div>
+  <div>
+   <label>Final Volume (mL)</label>
+   <input id="tertiaryV2" type="number" step="any" value="10">
+  </div>
+ </div>
+
+ <button class="btn" id="tertiaryBtn">Calculate Tertiary Stock</button>
+ <div id="tertiaryOutput"></div>
+
+ <hr>
+
+ <h3>4. Serial / Volumetric Dilution</h3>
+
+ <div class="grid">
+  <div>
+   <label>Select Source Stock</label>
+   <select id="sourceStock">
+    <option value="primary">Primary Stock</option>
+    <option value="secondary" selected>Secondary Stock</option>
+    <option value="tertiary">Tertiary Stock</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Target Concentration Unit</label>
+   <select id="targetUnit">
+    <option value="ug" selected>µg/mL</option>
+    <option value="mg">mg/mL</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Final Make-up Volume for Each Dilution (mL)</label>
+   <input id="dilutionFinalVolume" type="number" value="10" min="0.000001" step="any">
+  </div>
+ </div>
+
+ <label>Target Concentrations (numbers separated by commas)</label>
+ <input id="targetList" placeholder="Example: 2, 4, 6, 8, 10">
+
+ <p class="muted">
+  Enter numbers only. Select the concentration unit above. The software identifies the dilution approach from the order of your target concentrations. A strictly decreasing sequence is treated as serial dilution; other sequences are treated as independent volumetric dilutions.
+ </p>
+
+ <button class="btn" id="dilutionBtn">Analyze &amp; Generate Dilution Table</button>
+ <div id="dilutionOutput"></div>
+
+</section>
+
+<!-- UV CALIBRATION -->
+<section id="uv" class="panel">
+
+ <h2>UV Calibration Curve Analysis</h2>
+ <p>Upload your UV spectrophotometer data or enter triplicate absorbance readings manually. The software calculates the mean of the three readings and uses the mean values for regression.</p>
+
+ <h3>Option A: Upload Excel / CSV Data</h3>
+
+ <label>Select UV Data File (.xlsx, .xls, .csv)</label>
+ <input id="excelFile" type="file" accept=".xlsx,.xls,.csv">
+
+ <p class="muted">
+  Recommended columns: Concentration, Absorbance 1, Absorbance 2, Absorbance 3. The first four columns can also be used if headers are different.
+ </p>
+
+ <button class="btn" id="readExcelBtn">Upload &amp; Read Data</button>
+ <div id="uploadStatus"></div>
+
+ <hr>
+
+ <h3>Option B: Upload UV PDF Report</h3>
+ <label>Select UV Spectrophotometer PDF</label>
+ <input id="pdfFile" type="file" accept=".pdf,application/pdf">
+
+ <button class="btn" id="readPdfBtn">Read PDF Text</button>
+
+ <label>Extracted PDF Text (review before use)</label>
+ <textarea id="pdfText" placeholder="Extracted PDF text will appear here."></textarea>
+
+ <button class="btn secondary" id="importPdfBtn">Try Importing Triplicate Data</button>
+
+ <div class="warning">
+  PDF extraction depends on the instrument report layout. Always check extracted values against the original instrument report before using them.
+ </div>
+
+ <hr>
+
+ <h3>Option C: Manual Triplicate Entry</h3>
+
+ <div class="grid">
+  <div>
+   <label>Number of Standards</label>
+   <input id="standardCount" type="number" value="6" min="2" max="30">
+  </div>
+ </div>
+
+ <button class="btn secondary" id="createRowsBtn">Create Manual Entry Rows</button>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Concentration (µg/mL)</th>
+     <th>Absorbance 1</th>
+     <th>Absorbance 2</th>
+     <th>Absorbance 3</th>
+    </tr>
+   </thead>
+   <tbody id="uvRows"></tbody>
+  </table>
+ </div>
+
+ <button class="btn" id="calculateUVBtn">Calculate UV Calibration</button>
+
+ <div id="uvOutput"></div>
+
+ <div id="chartArea">
+  <h3>UV Calibration Curve</h3>
+  <div class="chart-box">
+   <canvas id="calibrationChart"></canvas>
+  </div>
+
+  <div class="actions">
+   <button class="btn" id="pngBtn">Download High-Resolution PNG</button>
+   <button class="btn" id="excelBtn">Download Excel Results</button>
+   <button class="btn" id="pdfReportBtn">Download PDF Report</button>
+  </div>
+ </div>
+
+</section>
+</div>
+
+<footer>
+ <strong>DilutionXpert</strong><br>
+ Smart Dilution. Precise Analysis. Reliable Research.
+</footer>
 
 <script>
+"use strict";
 
-/* ==========================================================
-   DATABASE KEYS
-========================================================== */
-
-const DRUG_KEY =
-    "drugxpert_ai_drugs";
-
-const POLYMER_KEY =
-    "drugxpert_ai_polymers";
-
-
-/* ==========================================================
-   DEFAULT DRUG DATA
-========================================================== */
-
-const DEFAULT_DRUGS = [
-
-    {
-        id:"deflazacort",
-        name:"Deflazacort",
-        d:18.20,
-        p:7.10,
-        h:9.60
-    },
-
-    {
-        id:"artemether",
-        name:"Artemether",
-        d:18.10,
-        p:5.20,
-        h:8.10
-    },
-
-    {
-        id:"curcumin",
-        name:"Curcumin",
-        d:19.30,
-        p:8.40,
-        h:10.20
-    },
-
-    {
-        id:"resveratrol",
-        name:"Resveratrol",
-        d:20.10,
-        p:10.20,
-        h:12.80
-    }
-
-];
-
-
-/* ==========================================================
-   DEFAULT POLYMER DATA
-========================================================== */
-
-const DEFAULT_POLYMERS = [
-
-    {
-        id:"pvp-k30",
-        name:"PVP K30",
-        d:17.80,
-        p:12.20,
-        h:10.80
-    },
-
-    {
-        id:"soluplus",
-        name:"Soluplus",
-        d:18.40,
-        p:10.80,
-        h:12.50
-    },
-
-    {
-        id:"peg-6000",
-        name:"PEG 6000",
-        d:17.10,
-        p:9.20,
-        h:12.00
-    },
-
-    {
-        id:"poloxamer-188",
-        name:"Poloxamer 188",
-        d:16.90,
-        p:7.80,
-        h:10.90
-    },
-
-    {
-        id:"poloxamer-407",
-        name:"Poloxamer 407",
-        d:17.20,
-        p:7.60,
-        h:10.70
-    },
-
-    {
-        id:"hpmc-e15lv",
-        name:"HPMC E15LV",
-        d:17.00,
-        p:8.50,
-        h:11.80
-    }
-
-];
-
-
-/* ==========================================================
-   DATABASE FUNCTIONS
-========================================================== */
-
-function getDrugs(){
-
-    let data =
-        localStorage.getItem(DRUG_KEY);
-
-    if(!data){
-
-        localStorage.setItem(
-            DRUG_KEY,
-            JSON.stringify(DEFAULT_DRUGS)
-        );
-
-        return [...DEFAULT_DRUGS];
-
-    }
-
-    try{
-
-        return JSON.parse(data);
-
-    }
-
-    catch(error){
-
-        localStorage.setItem(
-            DRUG_KEY,
-            JSON.stringify(DEFAULT_DRUGS)
-        );
-
-        return [...DEFAULT_DRUGS];
-
-    }
-
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
+const $ = id => document.getElementById(id);
 
-function saveDrugs(drugs){
+let lastPrimary = null;
+let lastSecondary = null;
+let lastTertiary = null;
+let analyzedPlan = null;
+let uvData = [];
+let uvRegression = null;
+let chart = null;
 
-    localStorage.setItem(
-        DRUG_KEY,
-        JSON.stringify(drugs)
-    );
-
+function fmt(x,d=4){
+ return Number(x).toFixed(d);
 }
 
-
-function getPolymers(){
-
-    let data =
-        localStorage.getItem(POLYMER_KEY);
-
-    if(!data){
-
-        localStorage.setItem(
-            POLYMER_KEY,
-            JSON.stringify(DEFAULT_POLYMERS)
-        );
-
-        return [...DEFAULT_POLYMERS];
-
-    }
-
-    try{
-
-        return JSON.parse(data);
-
-    }
-
-    catch(error){
-
-        localStorage.setItem(
-            POLYMER_KEY,
-            JSON.stringify(DEFAULT_POLYMERS)
-        );
-
-        return [...DEFAULT_POLYMERS];
-
-    }
-
+function positive(...values){
+ return values.every(v=>Number.isFinite(v)&&v>0);
 }
 
-
-function savePolymers(polymers){
-
-    localStorage.setItem(
-        POLYMER_KEY,
-        JSON.stringify(polymers)
-    );
-
+function number(id){
+ return Number($(id).value);
 }
 
-
-/* ==========================================================
-   PAGE NAVIGATION
-========================================================== */
-
-function showPage(pageId,button){
-
-    document
-        .querySelectorAll(".page")
-        .forEach(page => {
-
-            page.classList.remove("active");
-
-        });
-
-
-    const target =
-        document.getElementById(pageId);
-
-
-    if(target){
-
-        target.classList.add("active");
-
-    }
-
-
-    document
-        .querySelectorAll(".nav-btn")
-        .forEach(btn => {
-
-            btn.classList.remove("active");
-
-        });
-
-
-    if(button){
-
-        button.classList.add("active");
-
-    }
-
-
-    const title =
-        document.getElementById("pageTitle");
-
-    const subtitle =
-        document.getElementById("pageSubtitle");
-
-
-    if(pageId === "hspPage"){
-
-        title.textContent =
-            "HSP Based Polymer Compatibility";
-
-        subtitle.textContent =
-            "Hansen Solubility Parameter based compatibility screening";
-
-    }
-
-
-    else if(pageId === "adminPage"){
-
-        title.textContent =
-            "Admin Control";
-
-        subtitle.textContent =
-            "Manage DrugXpert AI database";
-
-    }
-
-
-    else if(pageId === "aboutPage"){
-
-        title.textContent =
-            "About DrugXpert AI";
-
-        subtitle.textContent =
-            "Intelligent Pharmaceutical Research Platform";
-
-    }
-
+function cleanHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
+function massFactor(unit){
+ return {g:1000000,mg:1000,ug:1,ng:0.001}[unit];
+}
 
-/* ==========================================================
-   DRUG DROPDOWN
-========================================================== */
+function concentrationFromMass(mass,unit,volume){
+ return mass*massFactor(unit)/volume;
+}
 
-function loadDrugDropdown(){
+function toMicrogram(value,unit){
+ return unit==="mg"?value*1000:value;
+}
 
-    const drugs =
-        getDrugs();
+function dilutionAliquot(c1,c2,v2){
+ if(!positive(c1,c2,v2)){
+  throw Error("All concentrations and volumes must be positive.");
+ }
+ if(c2>c1){
+  throw Error("A dilution cannot produce a concentration higher than its source stock.");
+ }
+ const v1=c2*v2/c1;
+ if(v1>v2+1e-10){
+  throw Error("Calculated aliquot exceeds final volume.");
+ }
+ return v1;
+}
 
+function getSourceConcentration(){
+ const source=$("sourceStock").value;
+ if(source==="primary")return lastPrimary;
+ if(source==="secondary")return lastSecondary;
+ if(source==="tertiary")return lastTertiary;
+ return null;
+}
 
-    const selects = [
+// NAVIGATION
+function openTab(id){
+ document.querySelectorAll(".tabs button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===id);
+ });
+ document.querySelectorAll(".panel").forEach(p=>{
+  p.classList.toggle("active",p.id===id);
+ });
+}
 
-        document.getElementById("drugSelect"),
-        document.getElementById("calcDrug"),
-        document.getElementById("rankingDrug")
+document.querySelectorAll("[data-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  openTab(button.dataset.tab);
+ });
+});
 
-    ];
+// QUESTION ANALYSIS
+function analyzeQuestion(){
+ const q=$("questionText").value.trim();
 
+ if(q.length<10){
+  alert("Please enter a more detailed preparation question.");
+  return;
+ }
 
-    selects.forEach(select => {
+ const plan={
+  drug:"",
+  mass:null,
+  unit:"mg",
+  volume:null,
+  target:null,
+  secondary:null,
+  tertiary:null,
+  finalVolume:10,
+  targets:[]
+ };
 
-        if(!select){
+ const drugMatch=q.match(/(?:drug|analyte|of)\s+([A-Za-z][A-Za-z0-9-]{2,})/i);
+ if(drugMatch)plan.drug=drugMatch[1];
 
-            return;
+ const massMatch=q.match(/(\d+(?:\.\d+)?)\s*(mg|ug|µg|mcg|g|ng)\s+(?:of\s+[\w-]+\s+)?(?:in|into|with|to)\s+(\d+(?:\.\d+)?)\s*m[lL]\b/i);
 
-        }
+ if(massMatch){
+  plan.mass=Number(massMatch[1]);
+  plan.unit=massMatch[2].toLowerCase().replace("µg","ug").replace("mcg","ug");
+  plan.volume=Number(massMatch[3]);
+ }
 
+ const primaryMatch=q.match(/(?:primary\s+stock\s+(?:of|at)?|target\s+concentration\s*(?:of|=)?|concentration\s*(?:of|=)?|to)\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
 
-        const currentValue =
-            select.value;
+ if(primaryMatch){
+  plan.target=Number(primaryMatch[1])*(primaryMatch[2].toLowerCase()==="mg"?1000:1);
+ }
 
+ const secMatch=q.match(/secondary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
 
-        select.innerHTML =
-            '<option value="">Select Drug</option>';
+ if(secMatch){
+  plan.secondary=Number(secMatch[1])*(secMatch[2].toLowerCase()==="mg"?1000:1);
+ }
 
+ const terMatch=q.match(/tertiary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
 
-        drugs.forEach(drug => {
+ if(terMatch){
+  plan.tertiary=Number(terMatch[1])*(terMatch[2].toLowerCase()==="mg"?1000:1);
+ }
 
-            const option =
-                document.createElement("option");
+ const volMatch=q.match(/(?:final\s+volume|each\s+with|volume\s+of)\s*(\d+(?:\.\d+)?)\s*m[lL]/i);
+ if(volMatch)plan.finalVolume=Number(volMatch[1]);
 
+ const targetMatch=q.match(/(?:dilutions?|targets?|concentrations?)\s*(?:of|:)?\s*((?:\d+(?:\.\d+)?\s*,?\s*){2,})\s*(?:µg|ug|mcg)\/m[lL]/i);
 
-            option.value =
-                drug.id;
+ if(targetMatch){
+  plan.targets=targetMatch[1].split(",").map(x=>Number(x.trim())).filter(x=>x>0);
+ }
 
-            option.textContent =
-                drug.name;
+ let notes=[];
+ let issues=[];
+ let calculated=null;
 
+ if(plan.mass!==null&&plan.volume!==null){
+  calculated=concentrationFromMass(plan.mass,plan.unit,plan.volume);
+  notes.push("Calculated primary concentration: "+fmt(calculated)+" µg/mL.");
 
-            select.appendChild(option);
+  if(plan.target!==null&&Math.abs(calculated-plan.target)/calculated>0.01){
+   issues.push("The mass/volume result does not match the stated primary target. Please verify the values.");
+  }
+ }else{
+  issues.push("Drug quantity and preparation volume were not both identified. Enter them manually in Stock Preparation.");
+ }
 
-        });
+ if(plan.secondary!==null)notes.push("Secondary target detected: "+fmt(plan.secondary)+" µg/mL.");
+ if(plan.tertiary!==null)notes.push("Tertiary target detected: "+fmt(plan.tertiary)+" µg/mL.");
+ if(plan.targets.length)notes.push("Additional dilution targets detected: "+plan.targets.join(", ")+" µg/mL.");
 
+ if(!plan.drug)plan.drug="Your analyte";
 
-        if(
-            drugs.some(
-                drug =>
-                    drug.id === currentValue
-            )
-        ){
+ analyzedPlan=plan;
 
-            select.value =
-                currentValue;
+ let html=`
+ <div class="result">
+  <h3>Question Analysis</h3>
+  <strong>What I understood:</strong><br>
+  Analyte: ${cleanHTML(plan.drug)}<br>
+  Drug quantity: ${plan.mass===null?"Not identified":plan.mass+" "+cleanHTML(plan.unit)}<br>
+  Preparation volume: ${plan.volume===null?"Not identified":plan.volume+" mL"}<br>
+  ${plan.target===null?"":"Stated primary target: "+fmt(plan.target)+" µg/mL<br>"}
+  ${notes.map(cleanHTML).join("<br>")}
+  <hr>
+  <strong>Proposed preparation workflow:</strong><br>
+  1. Calculate the primary stock concentration from drug mass and preparation volume.<br>
+  2. Prepare secondary stock using C₁V₁ = C₂V₂.<br>
+  3. Prepare tertiary stock if required.<br>
+  4. Generate the dilution plan using the selected source stock and target concentrations.
+ </div>`;
 
-        }
+ if(issues.length){
+  html+=`<div class="warning"><strong>Please review:</strong><br>${issues.map(cleanHTML).join("<br>")}</div>`;
+ }
 
+ $("analysisResult").innerHTML=html;
+ $("continueArea").style.display="block";
+}
+
+$("analyzeBtn").addEventListener("click",analyzeQuestion);
+
+$("goStock").addEventListener("click",()=>{
+ if(!analyzedPlan)return;
+
+ const p=analyzedPlan;
+
+ $("drug").value=p.drug||"";
+ if(p.mass!==null)$("mass").value=p.mass;
+ $("massUnit").value=p.unit;
+ if(p.volume!==null)$("primaryVolume").value=p.volume;
+ if(p.target!==null)$("primaryTarget").value=p.target;
+ if(p.secondary!==null)$("secondaryC2").value=p.secondary;
+ if(p.tertiary!==null)$("tertiaryC2").value=p.tertiary;
+
+ $("secondaryV2").value=p.finalVolume;
+ $("tertiaryV2").value=p.finalVolume;
+ $("dilutionFinalVolume").value=p.finalVolume;
+
+ if(p.targets.length)$("targetList").value=p.targets.join(", ");
+
+ openTab("stock");
+});
+
+// PRIMARY STOCK
+$("primaryBtn").addEventListener("click",()=>{
+ const m=number("mass");
+ const v=number("primaryVolume");
+ const unit=$("massUnit").value;
+
+ if(!positive(m,v)){
+  alert("Enter valid positive drug quantity and final volume.");
+  return;
+ }
+
+ const calculated=concentrationFromMass(m,unit,v);
+ const stated=number("primaryTarget");
+
+ if(stated>0&&Math.abs(stated-calculated)/calculated>0.01){
+  $("primaryOutput").innerHTML=`
+  <div class="warning">
+  Entered target concentration (${fmt(stated)} µg/mL) does not match the calculated concentration (${fmt(calculated)} µg/mL). Please check the values.
+  </div>`;
+  return;
+ }
+
+ lastPrimary=calculated;
+ $("secondaryC1").value=calculated;
+
+ $("primaryOutput").innerHTML=`
+ <div class="result">
+  <strong>Primary Stock Concentration: ${fmt(calculated)} µg/mL</strong><br>
+  Drug mass = ${m} ${unit} = ${fmt(m*massFactor(unit))} µg<br>
+  Final volume = ${v} mL<br>
+  Concentration = Drug mass (µg) / Final volume (mL)<br>
+  = ${fmt(calculated)} µg/mL<br><br>
+  <strong>Laboratory procedure:</strong><br>
+  1. Accurately weigh ${m} ${unit} of ${cleanHTML($("drug").value||"the analyte")}.<br>
+  2. Dissolve using a suitable, compatible solvent.<br>
+  3. Transfer quantitatively into a ${v} mL volumetric flask.<br>
+  4. Make up to the calibration mark and mix properly.
+ </div>`;
+});
+
+// SECONDARY STOCK
+$("secondaryBtn").addEventListener("click",()=>{
+ try{
+  const c1=number("secondaryC1");
+  const c2=number("secondaryC2");
+  const v=number("secondaryV2");
+  const a=dilutionAliquot(c1,c2,v);
+
+  lastSecondary=c2;
+  $("tertiaryC1").value=c2;
+
+  $("secondaryOutput").innerHTML=`
+  <div class="result">
+   <strong>Secondary Stock: ${fmt(c2)} µg/mL</strong><br>
+   Source concentration = ${fmt(c1)} µg/mL<br>
+   Target concentration = ${fmt(c2)} µg/mL<br>
+   Final volume = ${fmt(v)} mL<br>
+   Formula: C₁V₁ = C₂V₂<br>
+   V₁ = (C₂ × V₂) / C₁<br>
+   V₁ = (${c2} × ${v}) / ${c1}<br>
+   <strong>Aliquot required = ${fmt(a)} mL</strong><br><br>
+   Pipette ${fmt(a)} mL of primary stock into a suitable volumetric flask and make up to ${fmt(v)} mL with the selected diluent. Mix thoroughly.
+  </div>`;
+ }catch(e){
+  $("secondaryOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+ }
+});
+
+// TERTIARY STOCK
+$("tertiaryBtn").addEventListener("click",()=>{
+ try{
+  const c1=number("tertiaryC1");
+  const c2=number("tertiaryC2");
+  const v=number("tertiaryV2");
+  const a=dilutionAliquot(c1,c2,v);
+
+  lastTertiary=c2;
+
+  $("tertiaryOutput").innerHTML=`
+  <div class="result">
+   <strong>Tertiary Stock: ${fmt(c2)} µg/mL</strong><br>
+   Source concentration = ${fmt(c1)} µg/mL<br>
+   Target concentration = ${fmt(c2)} µg/mL<br>
+   Final volume = ${fmt(v)} mL<br>
+   Formula: C₁V₁ = C₂V₂<br>
+   V₁ = (C₂ × V₂) / C₁<br>
+   V₁ = (${c2} × ${v}) / ${c1}<br>
+   <strong>Aliquot required = ${fmt(a)} mL</strong><br><br>
+   Pipette ${fmt(a)} mL of secondary stock into a suitable volumetric flask and make up to ${fmt(v)} mL with the selected diluent. Mix thoroughly.
+  </div>`;
+ }catch(e){
+  $("tertiaryOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+ }
+});
+
+// AUTOMATIC SERIAL / VOLUMETRIC DILUTION
+$("dilutionBtn").addEventListener("click",()=>{
+ try{
+  const sourceC=getSourceConcentration();
+
+  if(!positive(sourceC)){
+   throw Error("Calculate the selected source stock first. Then generate the dilution plan.");
+  }
+
+  const raw=$("targetList").value.trim();
+  if(!raw)throw Error("Enter target concentration numbers separated by commas.");
+
+  const values=raw.split(",").map(x=>x.trim());
+
+  if(values.some(x=>x===""||!Number.isFinite(Number(x))||Number(x)<=0)){
+   throw Error("Enter only positive numbers separated by commas, for example: 2, 4, 6, 8.");
+  }
+
+  const unit=$("targetUnit").value;
+  const targets=values.map(x=>toMicrogram(Number(x),unit));
+  const finalV=number("dilutionFinalVolume");
+
+  if(!positive(finalV))throw Error("Enter a valid positive final make-up volume.");
+
+  const strictlyDecreasing=targets.length>1&&targets.every((v,i)=>i===0||v<targets[i-1]);
+
+  const method=strictlyDecreasing?"Serial dilution":"Independent volumetric dilution";
+  let currentC=sourceC;
+  let rows=[];
+
+  targets.forEach((target,i)=>{
+   const sourceForStep=strictlyDecreasing?currentC:sourceC;
+   const aliquot=dilutionAliquot(sourceForStep,target,finalV);
+
+   rows.push({
+    step:i+1,
+    source:sourceForStep,
+    target:target,
+    aliquot:aliquot,
+    makeUp:finalV,
+    from:strictlyDecreasing?(i===0?"Selected source stock":"Previous dilution"):"Selected source stock"
+   });
+
+   if(strictlyDecreasing)currentC=target;
+  });
+
+  let html=`
+  <div class="result">
+   <strong>Automatically identified method: ${method}</strong><br>
+   Source stock concentration: ${fmt(sourceC)} µg/mL<br>
+   Final make-up volume for each preparation: ${fmt(finalV)} mL<br>
+   Target unit entered: ${unit==="mg"?"mg/mL":"µg/mL"}<br>
+   ${strictlyDecreasing
+    ?"Your target concentrations are in strictly decreasing order. Each new dilution is calculated from the immediately preceding solution."
+    :"Your targets are not in strictly decreasing order. Each concentration is prepared independently from the selected source stock."}
+  </div>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Step</th>
+      <th>Prepared From</th>
+      <th>Source Concentration (µg/mL)</th>
+      <th>Target Concentration (µg/mL)</th>
+      <th>Aliquot to Pipette (mL)</th>
+      <th>Make Up To (mL)</th>
+     </tr>
+    </thead>
+    <tbody>`;
+
+  rows.forEach(r=>{
+   html+=`
+    <tr>
+     <td>${r.step}</td>
+     <td>${r.from}</td>
+     <td>${fmt(r.source)}</td>
+     <td>${fmt(r.target)}</td>
+     <td>${fmt(r.aliquot)}</td>
+     <td>${fmt(r.makeUp)}</td>
+    </tr>`;
+  });
+
+  html+=`
+    </tbody>
+   </table>
+  </div>
+  <div class="result">
+   <strong>Laboratory instructions</strong><br>`;
+
+  rows.forEach(r=>{
+   html+=`
+    <br><strong>Step ${r.step}:</strong><br>
+    1. Pipette ${fmt(r.aliquot)} mL of ${r.from.toLowerCase()} (${fmt(r.source)} µg/mL).<br>
+    2. Transfer into a suitable volumetric flask.<br>
+    3. Add the selected diluent and make up to ${fmt(r.makeUp)} mL.<br>
+    4. Mix thoroughly.<br>`;
+  });
+
+  html+=`
+  </div>
+  <div class="warning">
+   Use a suitable, compatible diluent. “Make up to” means fill to the volumetric calibration mark; do not assume the solvent volume is simply final volume minus aliquot volume. Confirm that the selected source stock and preparation conditions are appropriate for your analyte.
+  </div>`;
+
+  $("dilutionOutput").innerHTML=html;
+
+ }catch(e){
+  $("dilutionOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+ }
+});
+
+// UV MANUAL TABLE
+function createRows(count){
+ const body=$("uvRows");
+ body.innerHTML="";
+
+ for(let i=0;i<count;i++){
+  const tr=document.createElement("tr");
+
+  tr.innerHTML=`
+   <td><input type="number" step="any" class="uv-conc" placeholder="Concentration"></td>
+   <td><input type="number" step="any" class="uv-a1" placeholder="Abs 1"></td>
+   <td><input type="number" step="any" class="uv-a2" placeholder="Abs 2"></td>
+   <td><input type="number" step="any" class="uv-a3" placeholder="Abs 3"></td>`;
+
+  body.appendChild(tr);
+ }
+}
+
+$("createRowsBtn").addEventListener("click",()=>{
+ const count=Number($("standardCount").value);
+
+ if(!Number.isInteger(count)||count<2||count>30){
+  alert("Enter a number of standards between 2 and 30.");
+  return;
+ }
+
+ createRows(count);
+});
+
+createRows(6);
+
+function readManualData(){
+ const rows=[...$("uvRows").querySelectorAll("tr")];
+
+ const data=rows.map(row=>({
+  concentration:Number(row.querySelector(".uv-conc").value),
+  a1:Number(row.querySelector(".uv-a1").value),
+  a2:Number(row.querySelector(".uv-a2").value),
+  a3:Number(row.querySelector(".uv-a3").value)
+ }));
+
+ if(data.length<2||data.some(d=>
+  ![d.concentration,d.a1,d.a2,d.a3].every(Number.isFinite)||
+  d.concentration<=0||d.a1<0||d.a2<0||d.a3<0
+  )){
+  throw Error("Complete every concentration and all three absorbance readings. Concentrations must be positive and absorbances cannot be negative.");
+ }
+
+ return data;
+}
+
+// EXCEL / CSV UPLOAD
+$("readExcelBtn").addEventListener("click",async()=>{
+ const file=$("excelFile").files[0];
+
+ if(!file){
+  alert("Select an Excel or CSV file first.");
+  return;
+ }
+
+ try{
+  if(typeof XLSX==="undefined"){
+   throw Error("Excel reader library did not load. Check your internet connection and reload.");
+  }
+
+  const buffer=await file.arrayBuffer();
+  const workbook=XLSX.read(buffer,{type:"array"});
+  const sheet=workbook.Sheets[workbook.SheetNames[0]];
+  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
+
+  if(matrix.length<2)throw Error("The selected sheet does not contain enough data.");
+
+  const headers=matrix[0].map(x=>String(x).toLowerCase().trim());
+
+  const findHeader=terms=>headers.findIndex(h=>terms.some(t=>h.includes(t)));
+
+  let ci=findHeader(["concentration","conc"]);
+  let a1i=findHeader(["absorbance 1","abs 1","abs1","reading 1","replicate 1"]);
+  let a2i=findHeader(["absorbance 2","abs 2","abs2","reading 2","replicate 2"]);
+  let a3i=findHeader(["absorbance 3","abs 3","abs3","reading 3","replicate 3"]);
+
+  if([ci,a1i,a2i,a3i].some(x=>x<0)){
+   ci=0;a1i=1;a2i=2;a3i=3;
+  }
+
+  const imported=[];
+
+  for(let i=1;i<matrix.length;i++){
+   const row=matrix[i];
+   const vals=[row[ci],row[a1i],row[a2i],row[a3i]].map(v=>Number(v));
+
+   if(vals.every(Number.isFinite)&&vals[0]>0&&vals.slice(1).every(x=>x>=0)){
+    imported.push({
+     concentration:vals[0],
+     a1:vals[1],
+     a2:vals[2],
+     a3:vals[3]
     });
+   }
+  }
 
-}
+  if(imported.length<2){
+   throw Error("Could not identify at least two complete rows. Use columns: Concentration, Absorbance 1, Absorbance 2, Absorbance 3.");
+  }
 
+  if(imported.length>30)throw Error("This version supports up to 30 calibration standards.");
 
-/* ==========================================================
-   POLYMER DROPDOWN
-========================================================== */
+  createRows(imported.length);
 
-function loadPolymerDropdown(){
+  const trs=[...$("uvRows").querySelectorAll("tr")];
 
-    const polymers =
-        getPolymers();
+  imported.forEach((d,i)=>{
+   trs[i].querySelector(".uv-conc").value=d.concentration;
+   trs[i].querySelector(".uv-a1").value=d.a1;
+   trs[i].querySelector(".uv-a2").value=d.a2;
+   trs[i].querySelector(".uv-a3").value=d.a3;
+  });
 
+  $("standardCount").value=imported.length;
 
-    const selects = [
+  $("uploadStatus").innerHTML=`
+   <div class="result">
+    Imported ${imported.length} standards from ${cleanHTML(file.name)}. Review the values and click Calculate UV Calibration.
+   </div>`;
 
-        document.getElementById("polymerSelect"),
-        document.getElementById("calcPolymer")
+ }catch(e){
+  $("uploadStatus").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+ }
+});
 
-    ];
+// PDF TEXT EXTRACTION
+$("readPdfBtn").addEventListener("click",async()=>{
+ const file=$("pdfFile").files[0];
 
+ if(!file){
+  alert("Select a PDF file first.");
+  return;
+ }
 
-    selects.forEach(select => {
+ try{
+  if(!window.pdfjsLib)throw Error("PDF reader library did not load.");
 
-        if(!select){
+  const buffer=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buffer}).promise;
+  let text="";
 
-            return;
+  for(let i=1;i<=pdf.numPages;i++){
+   const page=await pdf.getPage(i);
+   const content=await page.getTextContent();
+   text+=content.items.map(item=>item.str).join(" ")+"\n";
+  }
 
-        }
+  $("pdfText").value=text;
 
+  $("uploadStatus").innerHTML=`
+   <div class="result">PDF text extracted from ${pdf.numPages} page(s). Review the text before attempting data import.</div>`;
 
-        const currentValue =
-            select.value;
+ }catch(e){
+  $("uploadStatus").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+ }
+});
 
+// BEST-EFFORT PDF DATA IMPORT
+$("importPdfBtn").addEventListener("click",()=>{
+ const text=$("pdfText").value.trim();
 
-        select.innerHTML =
-            '<option value="">Select Polymer</option>';
+ if(!text){
+  alert("Extract PDF text first.");
+  return;
+ }
 
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const imported=[];
 
-        polymers.forEach(polymer => {
+ lines.forEach(line=>{
+  const nums=line.match(/-?\d+(?:\.\d+)?/g);
 
-            const option =
-                document.createElement("option");
-
-
-            option.value =
-                polymer.id;
-
-            option.textContent =
-                polymer.name;
-
-
-            select.appendChild(option);
-
-        });
-
-
-        if(
-            polymers.some(
-                polymer =>
-                    polymer.id === currentValue
-            )
-        ){
-
-            select.value =
-                currentValue;
-
-        }
-
+  if(nums&&nums.length>=4){
+   const vals=nums.map(Number);
+   if(vals.slice(0,4).every(Number.isFinite)&&vals[0]>0&&vals.slice(1,4).every(x=>x>=0)){
+    imported.push({
+     concentration:vals[0],
+     a1:vals[1],
+     a2:vals[2],
+     a3:vals[3]
     });
+   }
+  }
+ });
 
+ if(imported.length<2||imported.length>30){
+  $("uploadStatus").innerHTML=`
+   <div class="warning">
+    Automatic import could not confidently identify at least two triplicate rows in this PDF. Please enter the readings manually or arrange the data in the recommended Excel format.
+   </div>`;
+  return;
+ }
+
+ createRows(imported.length);
+
+ const trs=[...$("uvRows").querySelectorAll("tr")];
+
+ imported.forEach((d,i)=>{
+  trs[i].querySelector(".uv-conc").value=d.concentration;
+  trs[i].querySelector(".uv-a1").value=d.a1;
+  trs[i].querySelector(".uv-a2").value=d.a2;
+  trs[i].querySelector(".uv-a3").value=d.a3;
+ });
+
+ $("standardCount").value=imported.length;
+
+ $("uploadStatus").innerHTML=`
+  <div class="warning">
+   ${imported.length} possible triplicate rows were imported. PDF layouts can produce incorrect matches, so verify every value against the original report before calculating.
+  </div>`;
+});
+
+// REGRESSION CALCULATION
+function calculateRegression(data){
+ const n=data.length;
+
+ const xs=data.map(d=>d.concentration);
+ const ys=data.map(d=>(d.a1+d.a2+d.a3)/3);
+
+ const meanX=xs.reduce((a,b)=>a+b,0)/n;
+ const meanY=ys.reduce((a,b)=>a+b,0)/n;
+
+ const ssXX=xs.reduce((s,x)=>s+(x-meanX)**2,0);
+
+ if(ssXX===0)throw Error("Concentrations must not all be identical.");
+
+ const slope=xs.reduce((s,x,i)=>s+(x-meanX)*(ys[i]-meanY),0)/ssXX;
+ const intercept=meanY-slope*meanX;
+
+ const ssTot=ys.reduce((s,y)=>s+(y-meanY)**2,0);
+ const ssRes=ys.reduce((s,y,i)=>s+(y-(slope*xs[i]+intercept))**2,0);
+
+ const r2=ssTot===0?NaN:1-ssRes/ssTot;
+
+ const processed=data.map((d,i)=>{
+  const mean=ys[i];
+
+  const variance=(
+   (d.a1-mean)**2+
+   (d.a2-mean)**2+
+   (d.a3-mean)**2
+  )/2;
+
+  return {
+   concentration:d.concentration,
+   mean:mean,
+   sd:Math.sqrt(variance),
+   predicted:slope*d.concentration+intercept,
+   residual:mean-(slope*d.concentration+intercept)
+  };
+ });
+
+ return {processed,slope,intercept,r2};
 }
 
+// DISPLAY UV RESULTS
+function showUVResults(data,stats){
+ uvData=data;
+ uvRegression=stats;
 
-/* ==========================================================
-   SEARCH DRUG
-========================================================== */
+ $("uvOutput").innerHTML=`
+ <div class="result">
+  <h3>UV Calibration Results</h3>
+  <strong>Regression equation:</strong><br>
+  y = ${fmt(stats.slope,6)}x ${stats.intercept>=0?"+":"−"} ${fmt(Math.abs(stats.intercept),6)}<br><br>
+  <strong>Slope:</strong> ${fmt(stats.slope,6)}<br>
+  <strong>Intercept:</strong> ${fmt(stats.intercept,6)}<br>
+  <strong>R²:</strong> ${Number.isFinite(stats.r2)?fmt(stats.r2,6):"Not calculable"}<br>
+  <strong>Number of standards:</strong> ${data.length}
+ </div>
 
-function searchDrug(){
+ <h3>Concentration and Mean Absorbance</h3>
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Concentration (µg/mL)</th>
+     <th>Mean Absorbance (AU)</th>
+    </tr>
+   </thead>
+   <tbody>
+    ${data.map(d=>`
+     <tr>
+      <td>${fmt(d.concentration)}</td>
+      <td>${fmt(d.mean,6)}</td>
+     </tr>`).join("")}
+   </tbody>
+  </table>
+ </div>
 
-    const search =
-        document
-        .getElementById("drugSearch")
-        .value
-        .toLowerCase()
-        .trim();
+ <div class="warning">
+  The mean absorbance of the three replicate readings is used for regression. R² alone does not establish method linearity. Review the calibration range, residuals, replicate variation and applicable validation criteria.
+ </div>`;
 
+ $("chartArea").style.display="block";
 
-    const select =
-        document.getElementById("drugSelect");
-
-
-    const drugs =
-        getDrugs();
-
-
-    select.innerHTML =
-        '<option value="">Select Drug</option>';
-
-
-    drugs
-        .filter(
-            drug =>
-                drug.name
-                .toLowerCase()
-                .includes(search)
-        )
-        .forEach(drug => {
-
-            const option =
-                document.createElement("option");
-
-
-            option.value =
-                drug.id;
-
-            option.textContent =
-                drug.name;
-
-
-            select.appendChild(option);
-
-        });
-
+ drawCalibrationChart(data,stats);
 }
 
+// PROFESSIONAL GRAPH
+function drawCalibrationChart(data,stats){
+ if(typeof Chart==="undefined"){
+  $("uvOutput").innerHTML+=`
+   <div class="warning">Chart library did not load. Check your internet connection and reload.</div>`;
+  return;
+ }
 
-/* ==========================================================
-   SEARCH POLYMER
-========================================================== */
+ if(chart)chart.destroy();
 
-function searchPolymer(){
+ const sorted=[...data].sort((a,b)=>a.concentration-b.concentration);
 
-    const search =
-        document
-        .getElementById("polymerSearch")
-        .value
-        .toLowerCase()
-        .trim();
+ const minX=sorted[0].concentration;
+ const maxX=sorted[sorted.length-1].concentration;
+ const pad=(maxX-minX)*0.05||1;
 
-
-    const select =
-        document.getElementById("polymerSelect");
-
-
-    const polymers =
-        getPolymers();
-
-
-    select.innerHTML =
-        '<option value="">Select Polymer</option>';
-
-
-    polymers
-        .filter(
-            polymer =>
-                polymer.name
-                .toLowerCase()
-                .includes(search)
-        )
-        .forEach(polymer => {
-
-            const option =
-                document.createElement("option");
-
-
-            option.value =
-                polymer.id;
-
-            option.textContent =
-                polymer.name;
-
-
-            select.appendChild(option);
-
-        });
-
+ chart=new Chart($("calibrationChart"),{
+  type:"scatter",
+  data:{
+   datasets:[
+    {
+     label:"Mean experimental absorbance",
+     data:sorted.map(d=>({x:d.concentration,y:d.mean})),
+     showLine:false,
+     pointRadius:6,
+     pointHoverRadius:8,
+     pointBackgroundColor:"#087e8b",
+     pointBorderColor:"#ffffff",
+     pointBorderWidth:2
+    },
+    {
+     label:"Linear regression",
+     data:[
+      {x:minX-pad,y:stats.slope*(minX-pad)+stats.intercept},
+      {x:maxX+pad,y:stats.slope*(maxX+pad)+stats.intercept}
+     ],
+     type:"line",
+     showLine:true,
+     pointRadius:0,
+     borderColor:"#e07a35",
+     borderWidth:2.5,
+     tension:0
+    }
+   ]
+  },
+  options:{
+   responsive:true,
+   maintainAspectRatio:false,
+   devicePixelRatio:3,
+   animation:false,
+   plugins:{
+    title:{
+     display:true,
+     text:"UV Calibration Curve",
+     color:"#102b46",
+     font:{size:19,weight:"bold"},
+     padding:{top:12,bottom:20}
+    },
+    legend:{
+     display:true,
+     position:"bottom",
+     labels:{usePointStyle:true,padding:18}
+    },
+    tooltip:{
+     callbacks:{
+      label:ctx=>`Concentration: ${ctx.parsed.x.toFixed(4)}, Absorbance: ${ctx.parsed.y.toFixed(6)}`
+     }
+    },
+    subtitle:{
+     display:true,
+     text:`y = ${stats.slope.toFixed(6)}x ${stats.intercept>=0?"+":"−"} ${Math.abs(stats.intercept).toFixed(6)}     R² = ${Number.isFinite(stats.r2)?stats.r2.toFixed(6):"N/A"}`,
+     color:"#334d62",
+     font:{size:12,weight:"bold"},
+     padding:{bottom:12}
+    }
+   },
+   scales:{
+    x:{
+     type:"linear",
+     title:{
+      display:true,
+      text:"Concentration (µg/mL)",
+      font:{size:14,weight:"bold"},
+      color:"#102b46"
+     },
+     grid:{color:"#e8eef3"},
+     ticks:{color:"#334d62"}
+    },
+    y:{
+     title:{
+      display:true,
+      text:"Mean Absorbance (AU)",
+      font:{size:14,weight:"bold"},
+      color:"#102b46"
+     },
+     beginAtZero:true,
+     grid:{color:"#e8eef3"},
+     ticks:{color:"#334d62"}
+    }
+   }
+  }
+ });
 }
 
+// CALCULATE UV
+$("calculateUVBtn").addEventListener("click",()=>{
+ try{
+  if(typeof Chart==="undefined")throw Error("Chart library is not loaded. Check your internet connection.");
 
-/* ==========================================================
-   SELECT DRUG
-========================================================== */
+  const raw=readManualData();
+  const regression=calculateRegression(raw);
 
-function selectDrug(){
+  showUVResults(regression.processed,{
+   slope:regression.slope,
+   intercept:regression.intercept,
+   r2:regression.r2
+  });
 
-    const id =
-        document
-        .getElementById("drugSelect")
-        .value;
+ }catch(e){
+  $("uvOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
+  $("chartArea").style.display="none";
+ }
+});
 
+// PNG EXPORT
+$("pngBtn").addEventListener("click",()=>{
+ if(!chart)return;
 
-    const drug =
-        getDrugs()
-        .find(
-            item =>
-                item.id === id
-        );
+ const link=document.createElement("a");
+ link.download="DilutionXpert_UV_Calibration.png";
+ link.href=$("calibrationChart").toDataURL("image/png",1);
+ link.click();
+});
+
+// EXCEL EXPORT
+$("excelBtn").addEventListener("click",()=>{
+ if(!uvData.length||!uvRegression)return;
+
+ if(typeof XLSX==="undefined"){
+  alert("Excel export library is unavailable.");
+  return;
+ }
 
+ const rows=uvData.map(d=>({
+  "Concentration (µg/mL)":d.concentration,
+  "Mean Absorbance (AU)":d.mean,
+  "Standard Deviation":d.sd,
+  "Predicted Absorbance":d.predicted,
+  "Residual":d.residual
+ }));
 
-    if(!drug){
+ const ws=XLSX.utils.json_to_sheet(rows);
+ const wb=XLSX.utils.book_new();
 
-        document.getElementById("drugD").textContent = "-";
-        document.getElementById("drugP").textContent = "-";
-        document.getElementById("drugH").textContent = "-";
+ XLSX.utils.book_append_sheet(wb,ws,"Calibration Results");
 
-        return;
+ const summary=[
+  ["Parameter","Value"],
+  ["Regression equation",`y = ${uvRegression.slope}x + ${uvRegression.intercept}`],
+  ["Slope",uvRegression.slope],
+  ["Intercept",uvRegression.intercept],
+  ["R-squared",uvRegression.r2],
+  ["Number of standards",uvData.length]
+ ];
 
-    }
+ const ws2=XLSX.utils.aoa_to_sheet(summary);
 
+ XLSX.utils.book_append_sheet(wb,ws2,"Regression Summary");
 
-    document.getElementById("drugD").textContent =
-        Number(drug.d).toFixed(2);
+ XLSX.writeFile(wb,"DilutionXpert_UV_Results.xlsx");
+});
 
+// PDF REPORT
+$("pdfReportBtn").addEventListener("click",()=>{
+ if(!uvData.length||!uvRegression)return;
 
-    document.getElementById("drugP").textContent =
-        Number(drug.p).toFixed(2);
+ if(!window.jspdf){
+  alert("PDF library is unavailable. Check your internet connection.");
+  return;
+ }
 
+ const {jsPDF}=window.jspdf;
+ const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
 
-    document.getElementById("drugH").textContent =
-        Number(drug.h).toFixed(2);
+ let y=18;
 
+ doc.setFontSize(19);
+ doc.setTextColor(16,43,70);
+ doc.text("DilutionXpert",15,y);
 
-    const calcDrug =
-        document.getElementById("calcDrug");
+ y+=9;
 
+ doc.setFontSize(11);
+ doc.setTextColor(80,100,115);
+ doc.text("UV Calibration Curve Analysis Report",15,y);
 
-    if(calcDrug){
+ y+=12;
 
-        calcDrug.value =
-            id;
+ doc.setFontSize(11);
+ doc.setTextColor(30,50,70);
 
-    }
+ doc.text(`Regression equation: y = ${uvRegression.slope.toFixed(6)}x + ${uvRegression.intercept.toFixed(6)}`,15,y);
+ y+=7;
 
+ doc.text(`Slope: ${uvRegression.slope.toFixed(6)}`,15,y);
+ y+=7;
 
-    const rankingDrug =
-        document.getElementById("rankingDrug");
+ doc.text(`Intercept: ${uvRegression.intercept.toFixed(6)}`,15,y);
+ y+=7;
 
+ doc.text(`R-squared: ${Number.isFinite(uvRegression.r2)?uvRegression.r2.toFixed(6):"N/A"}`,15,y);
+ y+=7;
 
-    if(rankingDrug){
+ doc.text(`Number of standards: ${uvData.length}`,15,y);
+ y+=10;
 
-        rankingDrug.value =
-            id;
+ doc.setFontSize(12);
+ doc.text("Concentration and Mean Absorbance",15,y);
+ y+=7;
 
-    }
+ doc.setFontSize(9);
+ doc.text("Concentration (µg/mL)",18,y);
+ doc.text("Mean Absorbance (AU)",110,y);
+ y+=6;
 
+ doc.setDrawColor(180,195,205);
+ doc.line(15,y-4,195,y-4);
 
-    generateRanking();
+ uvData.forEach(d=>{
+  if(y>265){
+   doc.addPage();
+   y=20;
+  }
 
-}
+  doc.text(fmt(d.concentration),25,y);
+  doc.text(fmt(d.mean,6),118,y);
+  y+=7;
+ });
 
+ y+=8;
 
-/* ==========================================================
-   SELECT POLYMER
-========================================================== */
+ if(y>225){
+  doc.addPage();
+  y=20;
+ }
 
-function selectPolymer(){
+ const image=$("calibrationChart").toDataURL("image/png",1);
 
-    const id =
-        document
-        .getElementById("polymerSelect")
-        .value;
+ doc.addImage(image,"PNG",15,y,180,95);
 
-
-    const polymer =
-        getPolymers()
-        .find(
-            item =>
-                item.id === id
-        );
-
-
-    if(!polymer){
-
-        document.getElementById("polyD").textContent = "-";
-        document.getElementById("polyP").textContent = "-";
-        document.getElementById("polyH").textContent = "-";
-
-        return;
-
-    }
-
-
-    document.getElementById("polyD").textContent =
-        Number(polymer.d).toFixed(2);
-
-
-    document.getElementById("polyP").textContent =
-        Number(polymer.p).toFixed(2);
-
-
-    document.getElementById("polyH").textContent =
-        Number(polymer.h).toFixed(2);
-
-
-    const calcPolymer =
-        document.getElementById("calcPolymer");
-
-
-    if(calcPolymer){
-
-        calcPolymer.value =
-            id;
-
-    }
-
-}
-
-
-/* ==========================================================
-   HSP TOTAL
-========================================================== */
-
-function calculateHSPTotal(d,p,h){
-
-    return Math.sqrt(
-        d*d +
-        p*p +
-        h*h
-    );
-
-}
-
-
-/* ==========================================================
-   CALCULATE RA
-========================================================== */
-
-function calculateRa(){
-
-    const drugId =
-        document
-        .getElementById("calcDrug")
-        .value;
-
-
-    const polymerId =
-        document
-        .getElementById("calcPolymer")
-        .value;
-
-
-    const result =
-        document.getElementById("calcResult");
-
-
-    const raValue =
-        document.getElementById("raValue");
-
-
-    const compatibilityText =
-        document.getElementById("compatibilityText");
-
-
-    if(!drugId || !polymerId){
-
-        alert(
-            "Please select both drug and polymer."
-        );
-
-        result.style.display =
-            "none";
-
-        return;
-
-    }
-
-
-    const drug =
-        getDrugs()
-        .find(
-            item =>
-                item.id === drugId
-        );
-
-
-    const polymer =
-        getPolymers()
-        .find(
-            item =>
-                item.id === polymerId
-        );
-
-
-    if(!drug || !polymer){
-
-        return;
-
-    }
-
-
-    const ra =
-        Math.sqrt(
-
-            4 *
-            Math.pow(
-                Number(drug.d) -
-                Number(polymer.d),
-                2
-            )
-
-            +
-
-            Math.pow(
-                Number(drug.p) -
-                Number(polymer.p),
-                2
-            )
-
-            +
-
-            Math.pow(
-                Number(drug.h) -
-                Number(polymer.h),
-                2
-            )
-
-        );
-
-
-    raValue.textContent =
-        ra.toFixed(2);
-
-
-    let compatibility = "";
-
-
-    if(ra <= 2){
-
-        compatibility =
-            "Excellent Compatibility";
-
-    }
-
-    else if(ra <= 4){
-
-        compatibility =
-            "Good Compatibility";
-
-    }
-
-    else if(ra <= 6){
-
-        compatibility =
-            "Moderate Compatibility";
-
-    }
-
-    else{
-
-        compatibility =
-            "Low Compatibility";
-
-    }
-
-
-    compatibilityText.textContent =
-        compatibility;
-
-
-    result.style.display =
-        "block";
-
-}
-
-
-/* ==========================================================
-   GENERATE RANKING
-========================================================== */
-
-function generateRanking(){
-
-    const drugId =
-        document
-        .getElementById("rankingDrug")
-        ?.value;
-
-
-    const table =
-        document.getElementById("rankingTable");
-
-
-    if(!table){
-
-        return;
-
-    }
-
-
-    table.innerHTML = "";
-
-
-    if(!drugId){
-
-        return;
-
-    }
-
-
-    const drug =
-        getDrugs()
-        .find(
-            item =>
-                item.id === drugId
-        );
-
-
-    if(!drug){
-
-        return;
-
-    }
-
-
-    const ranking =
-        getPolymers()
-        .map(polymer => {
-
-            const ra =
-                Math.sqrt(
-
-                    4 *
-                    Math.pow(
-                        Number(drug.d) -
-                        Number(polymer.d),
-                        2
-                    )
-
-                    +
-
-                    Math.pow(
-                        Number(drug.p) -
-                        Number(polymer.p),
-                        2
-                    )
-
-                    +
-
-                    Math.pow(
-                        Number(drug.h) -
-                        Number(polymer.h),
-                        2
-                    )
-
-                );
-
-
-            let compatibility = "";
-
-
-            if(ra <= 2){
-
-                compatibility =
-                    "Excellent";
-
-            }
-
-            else if(ra <= 4){
-
-                compatibility =
-                    "Good";
-
-            }
-
-            else if(ra <= 6){
-
-                compatibility =
-                    "Moderate";
-
-            }
-
-            else{
-
-                compatibility =
-                    "Low";
-
-            }
-
-
-            return {
-
-                polymer,
-                ra,
-                compatibility
-
-            };
-
-        })
-        .sort(
-            (a,b) =>
-                a.ra - b.ra
-        );
-
-
-    ranking.forEach(
-        (item,index) => {
-
-            const row =
-                document.createElement("tr");
-
-
-            row.innerHTML = `
-
-                <td class="rank ${index === 0 ? "rank-1" : ""}">
-                    ${index + 1}
-                </td>
-
-                <td>
-                    <b>
-                        ${escapeHTML(item.polymer.name)}
-                    </b>
-                </td>
-
-                <td>
-                    ${Number(item.polymer.d).toFixed(2)}
-                </td>
-
-                <td>
-                    ${Number(item.polymer.p).toFixed(2)}
-                </td>
-
-                <td>
-                    ${Number(item.polymer.h).toFixed(2)}
-                </td>
-
-                <td>
-                    <b>
-                        ${item.ra.toFixed(2)}
-                    </b>
-                </td>
-
-                <td>
-                    ${item.compatibility}
-                </td>
-
-            `;
-
-
-            table.appendChild(row);
-
-        }
-    );
-
-}
-
-
-/* ==========================================================
-   ADMIN LOGIN
-========================================================== */
-
-function adminLogin(){
-
-    const username =
-        document
-        .getElementById("adminUsername")
-        .value;
-
-
-    const password =
-        document
-        .getElementById("adminPassword")
-        .value;
-
-
-    const message =
-        document
-        .getElementById("loginMessage");
-
-
-    if(
-        username === "admin" &&
-        password === "DrugXpert@123"
-    ){
-
-        sessionStorage.setItem(
-            "drugxpert_admin",
-            "true"
-        );
-
-
-        document.getElementById("adminLogin")
-            .style.display =
-            "none";
-
-
-        document.getElementById("adminPanel")
-            .style.display =
-            "block";
-
-
-        refreshAdminTables();
-
-
-        message.textContent =
-            "";
-
-    }
-
-    else{
-
-        message.textContent =
-            "Invalid username or password.";
-
-        message.className =
-            "message error";
-
-    }
-
-}
-
-
-/* ==========================================================
-   ADMIN LOGOUT
-========================================================== */
-
-function adminLogout(){
-
-    sessionStorage.removeItem(
-        "drugxpert_admin"
-    );
-
-
-    document.getElementById("adminLogin")
-        .style.display =
-        "block";
-
-
-    document.getElementById("adminPanel")
-        .style.display =
-        "none";
-
-
-    document.getElementById("adminUsername")
-        .value = "";
-
-
-    document.getElementById("adminPassword")
-        .value = "";
-
-}
-
-
-/* ==========================================================
-   ADMIN SECTIONS
-========================================================== */
-
-function showAdminSection(sectionId,button){
-
-    document
-        .querySelectorAll(".admin-section")
-        .forEach(section => {
-
-            section.classList.remove("active");
-
-        });
-
-
-    document
-        .getElementById(sectionId)
-        .classList.add("active");
-
-
-    document
-        .querySelectorAll(".admin-tab")
-        .forEach(tab => {
-
-            tab.classList.remove("active");
-
-        });
-
-
-    if(button){
-
-        button.classList.add("active");
-
-    }
-
-}
-
-
-/* ==========================================================
-   ADD / UPDATE DRUG
-========================================================== */
-
-function addDrug(){
-
-    const name =
-        document
-        .getElementById("newDrugName")
-        .value
-        .trim();
-
-
-    const d =
-        parseFloat(
-            document.getElementById("newDrugD").value
-        );
-
-
-    const p =
-        parseFloat(
-            document.getElementById("newDrugP").value
-        );
-
-
-    const h =
-        parseFloat(
-            document.getElementById("newDrugH").value
-        );
-
-
-    const message =
-        document.getElementById("drugMessage");
-
-
-    if(
-        !name ||
-        isNaN(d) ||
-        isNaN(p) ||
-        isNaN(h)
-    ){
-
-        message.textContent =
-            "Please enter drug name and all HSP values.";
-
-        message.className =
-            "message error";
-
-        return;
-    }
-
-
-    let drugs =
-        getDrugs();
-
-
-    const id =
-        createId(name);
-
-
-    const existingIndex =
-        drugs.findIndex(
-            drug =>
-                drug.name.toLowerCase() ===
-                name.toLowerCase()
-        );
-
-
-    const newDrug = {
-
-        id:
-            existingIndex >= 0
-            ? drugs[existingIndex].id
-            : id,
-
-        name,
-        d,
-        p,
-        h
-
-    };
-
-
-    if(existingIndex >= 0){
-
-        drugs[existingIndex] =
-            newDrug;
-
-        message.textContent =
-            "Drug updated successfully.";
-
-    }
-
-    else{
-
-        drugs.push(newDrug);
-
-        message.textContent =
-            "Drug added successfully.";
-
-    }
-
-
-    saveDrugs(drugs);
-
-
-    message.className =
-        "message success";
-
-
-    clearDrugForm();
-
-
-    refreshAdminTables();
-
-
-    loadDrugDropdown();
-
-
-    generateRanking();
-
-}
-
-
-/* ==========================================================
-   ADD / UPDATE POLYMER
-========================================================== */
-
-function addPolymer(){
-
-    const name =
-        document
-        .getElementById("newPolymerName")
-        .value
-        .trim();
-
-
-    const d =
-        parseFloat(
-            document.getElementById("newPolymerD").value
-        );
-
-
-    const p =
-        parseFloat(
-            document.getElementById("newPolymerP").value
-        );
-
-
-    const h =
-        parseFloat(
-            document.getElementById("newPolymerH").value
-        );
-
-
-    const message =
-        document.getElementById("polymerMessage");
-
-
-    if(
-        !name ||
-        isNaN(d) ||
-        isNaN(p) ||
-        isNaN(h)
-    ){
-
-        message.textContent =
-            "Please enter polymer name and all HSP values.";
-
-        message.className =
-            "message error";
-
-        return;
-    }
-
-
-    let polymers =
-        getPolymers();
-
-
-    const id =
-        createId(name);
-
-
-    const existingIndex =
-        polymers.findIndex(
-            polymer =>
-                polymer.name.toLowerCase() ===
-                name.toLowerCase()
-        );
-
-
-    const newPolymer = {
-
-        id:
-            existingIndex >= 0
-            ? polymers[existingIndex].id
-            : id,
-
-        name,
-        d,
-        p,
-        h
-
-    };
-
-
-    if(existingIndex >= 0){
-
-        polymers[existingIndex] =
-            newPolymer;
-
-        message.textContent =
-            "Polymer updated successfully.";
-
-    }
-
-    else{
-
-        polymers.push(newPolymer);
-
-        message.textContent =
-            "Polymer added successfully.";
-
-    }
-
-
-    savePolymers(polymers);
-
-
-    message.className =
-        "message success";
-
-
-    clearPolymerForm();
-
-
-    refreshAdminTables();
-
-
-    loadPolymerDropdown();
-
-
-    generateRanking();
-
-}
-
-
-/* ==========================================================
-   CLEAR FORMS
-========================================================== */
-
-function clearDrugForm(){
-
-    document.getElementById("newDrugName").value = "";
-    document.getElementById("newDrugD").value = "";
-    document.getElementById("newDrugP").value = "";
-    document.getElementById("newDrugH").value = "";
-
-}
-
-
-function clearPolymerForm(){
-
-    document.getElementById("newPolymerName").value = "";
-    document.getElementById("newPolymerD").value = "";
-    document.getElementById("newPolymerP").value = "";
-    document.getElementById("newPolymerH").value = "";
-
-}
-
-
-/* ==========================================================
-   ADMIN TABLES
-========================================================== */
-
-function refreshAdminTables(){
-
-    const drugTable =
-        document.getElementById("drugAdminTable");
-
-
-    const polymerTable =
-        document.getElementById("polymerAdminTable");
-
-
-    drugTable.innerHTML = "";
-    polymerTable.innerHTML = "";
-
-
-    getDrugs().forEach(drug => {
-
-        const total =
-            calculateHSPTotal(
-                Number(drug.d),
-                Number(drug.p),
-                Number(drug.h)
-            );
-
-
-        const row =
-            document.createElement("tr");
-
-
-        row.innerHTML = `
-
-            <td>
-                <b>${escapeHTML(drug.name)}</b>
-            </td>
-
-            <td>
-                ${Number(drug.d).toFixed(2)}
-            </td>
-
-            <td>
-                ${Number(drug.p).toFixed(2)}
-            </td>
-
-            <td>
-                ${Number(drug.h).toFixed(2)}
-            </td>
-
-            <td>
-                ${total.toFixed(2)}
-            </td>
-
-            <td>
-
-                <button
-                    class="btn btn-danger"
-                    onclick="deleteDrug('${drug.id}')">
-
-                    Delete
-
-                </button>
-
-            </td>
-
-        `;
-
-
-        drugTable.appendChild(row);
-
-    });
-
-
-    getPolymers().forEach(polymer => {
-
-        const total =
-            calculateHSPTotal(
-                Number(polymer.d),
-                Number(polymer.p),
-                Number(polymer.h)
-            );
-
-
-        const row =
-            document.createElement("tr");
-
-
-        row.innerHTML = `
-
-            <td>
-                <b>${escapeHTML(polymer.name)}</b>
-            </td>
-
-            <td>
-                ${Number(polymer.d).toFixed(2)}
-            </td>
-
-            <td>
-                ${Number(polymer.p).toFixed(2)}
-            </td>
-
-            <td>
-                ${Number(polymer.h).toFixed(2)}
-            </td>
-
-            <td>
-                ${total.toFixed(2)}
-            </td>
-
-            <td>
-
-                <button
-                    class="btn btn-danger"
-                    onclick="deletePolymer('${polymer.id}')">
-
-                    Delete
-
-                </button>
-
-            </td>
-
-        `;
-
-
-        polymerTable.appendChild(row);
-
-    });
-
-}
-
-
-/* ==========================================================
-   DELETE DRUG
-========================================================== */
-
-function deleteDrug(id){
-
-    if(!confirm("Delete this drug?")){
-
-        return;
-
-    }
-
-
-    let drugs =
-        getDrugs();
-
-
-    drugs =
-        drugs.filter(
-            drug => drug.id !== id
-        );
-
-
-    saveDrugs(drugs);
-
-
-    refreshAdminTables();
-
-
-    loadDrugDropdown();
-
-
-    document.getElementById("drugD").textContent = "-";
-    document.getElementById("drugP").textContent = "-";
-    document.getElementById("drugH").textContent = "-";
-
-    document.getElementById("calcDrug").value = "";
-
-    generateRanking();
-
-}
-
-
-/* ==========================================================
-   DELETE POLYMER
-========================================================== */
-
-function deletePolymer(id){
-
-    if(!confirm("Delete this polymer?")){
-
-        return;
-
-    }
-
-
-    let polymers =
-        getPolymers();
-
-
-    polymers =
-        polymers.filter(
-            polymer => polymer.id !== id
-        );
-
-
-    savePolymers(polymers);
-
-
-    refreshAdminTables();
-
-
-    loadPolymerDropdown();
-
-
-    document.getElementById("polyD").textContent = "-";
-    document.getElementById("polyP").textContent = "-";
-    document.getElementById("polyH").textContent = "-";
-
-    document.getElementById("calcPolymer").value = "";
-
-}
-
-
-/* ==========================================================
-   CREATE ID
-========================================================== */
-
-function createId(name){
-
-    return name
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g,"-")
-        .replace(/^-+|-+$/g,"")
-        +
-        "-"
-        +
-        Date.now();
-
-}
-
-
-/* ==========================================================
-   ESCAPE HTML
-========================================================== */
-
-function escapeHTML(value){
-
-    return String(value)
-        .replace(/&/g,"&amp;")
-        .replace(/</g,"&lt;")
-        .replace(/>/g,"&gt;")
-        .replace(/"/g,"&quot;")
-        .replace(/'/g,"&#039;");
-
-}
-
-
-/* ==========================================================
-   INITIALIZATION
-========================================================== */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function(){
-
-        loadDrugDropdown();
-
-        loadPolymerDropdown();
-
-        generateRanking();
-
-
-        if(
-            sessionStorage.getItem("drugxpert_admin")
-            === "true"
-        ){
-
-            document.getElementById("adminLogin").style.display =
-                "none";
-
-            document.getElementById("adminPanel").style.display =
-                "block";
-
-            refreshAdminTables();
-
-        }
-
-    }
-);
+ doc.save("DilutionXpert_UV_Calibration_Report.pdf");
+});
 
 </script>
-
 </body>
 </html>
