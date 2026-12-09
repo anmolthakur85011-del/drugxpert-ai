@@ -2,1415 +2,350 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DilutionXpert | Pharmaceutical Research Suite</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dilutionXpert | Pharmaceutical Research Suite</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
 <style>
-:root {
- --navy:#102b46;
- --teal:#087e8b;
- --cyan:#16a6a6;
- --bg:#f3f7fb;
- --white:#ffffff;
- --text:#20364a;
- --muted:#718096;
- --border:#dce5ed;
-}
-* {box-sizing:border-box}
-body {
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Inter,Arial,sans-serif;
-}
-header {
- background:linear-gradient(120deg,#102b46,#087e8b);
- color:white;
- padding:23px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
- flex-wrap:wrap;
-}
-.brand {display:flex;align-items:center;gap:14px}
-.logo {
- width:60px;
- height:60px;
- border:2px solid #7de3dc;
- border-radius:15px;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:31px;
- background:#ffffff18;
-}
-.brand h1 {margin:0;font-size:27px;letter-spacing:.4px}
-.brand p {margin:5px 0 0;font-size:12px;color:#d5f2f2}
-.header-tag {text-align:right;font-size:12px;color:#d7eeee;line-height:1.7}
-.container {max-width:1200px;margin:28px auto;padding:0 18px}
-.welcome {
- background:white;
- border-radius:16px;
- padding:25px;
- box-shadow:0 5px 22px #163c5810;
- margin-bottom:22px;
-}
-.welcome h2 {margin:0 0 8px;color:var(--navy)}
-.welcome p {color:var(--muted);line-height:1.6}
-.steps {display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.step {
- background:#eaf5f6;
- color:#087e8b;
- padding:9px 13px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
-}
-.tabs {display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button {
- background:#e3ebf2;
- color:#334d62;
- border:0;
- padding:13px 17px;
- border-radius:9px;
- cursor:pointer;
- font-weight:bold;
-}
-.tabs button.active {background:var(--teal);color:white}
-.panel {
- display:none;
- background:white;
- border-radius:15px;
- padding:25px;
- box-shadow:0 5px 22px #163c5810;
-}
-.panel.active {display:block}
-h2 {color:var(--navy);margin-top:0}
-h3 {color:var(--teal);margin-top:25px}
-p {line-height:1.55}
-label {display:block;font-size:13px;font-weight:bold;margin:12px 0 7px}
-input,select,textarea {
- width:100%;
- padding:12px;
- border:1px solid var(--border);
- border-radius:8px;
- font-size:14px;
- background:white;
- color:var(--text);
-}
-textarea {min-height:105px;resize:vertical}
-input:focus,select:focus,textarea:focus {
- outline:2px solid #b3e4e4;
- border-color:var(--teal);
-}
-.grid {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:14px;
-}
-.btn {
- background:var(--teal);
- color:white;
- border:0;
- padding:12px 18px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
- margin-top:14px;
-}
-.btn:hover {background:#066773}
-.btn.secondary {background:#e7f1f5;color:var(--navy)}
-.btn.dark {background:var(--navy)}
-.result {
- margin-top:16px;
- padding:17px;
- background:#eaf7f7;
- border-left:4px solid var(--teal);
- border-radius:7px;
- line-height:1.8;
-}
-.warning {
- background:#fff7e8;
- border-left:4px solid #e3a12a;
- padding:14px;
- margin-top:15px;
- border-radius:6px;
- line-height:1.6;
-}
-.muted {color:var(--muted);font-size:12px}
-hr {border:0;border-top:1px solid var(--border);margin:27px 0}
-.table-wrap {overflow-x:auto}
-table {width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
-th,td {padding:10px;border:1px solid var(--border);text-align:center}
-th {background:#eaf2f7;color:var(--navy)}
-.table-wrap input {min-width:85px}
-.actions {display:flex;gap:9px;flex-wrap:wrap}
-#chartArea {display:none;margin-top:25px}
-.chart-box {height:460px;position:relative;margin-top:15px}
-footer {text-align:center;padding:25px;color:var(--muted);font-size:12px}
-@media(max-width:600px) {
- header {padding:20px}
- .brand h1 {font-size:22px}
- .header-tag {text-align:left}
- .panel {padding:16px}
- .chart-box {height:350px}
-}
+:root{--bg:#06152b;--cyan:#56f0ef;--teal:#13c7d4;--text:#eafaff;--muted:#a9c4d8;--border:rgba(132,224,245,.23)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 12% 18%,rgba(0,188,220,.28),transparent 34%),radial-gradient(ellipse at 88% 75%,rgba(0,99,185,.27),transparent 38%),linear-gradient(135deg,#061329,#092b50 48%,#06152b);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:-1;border:1px solid #5adeff22;border-radius:50%;pointer-events:none;box-shadow:0 0 90px #00c6ff18}
+body:before{width:520px;height:520px;left:-230px;top:18%}body:after{width:620px;height:620px;right:-300px;top:45%}
+header{position:sticky;top:0;z-index:10;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#04142bf2,#054769ed,#041e3cf2);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);box-shadow:0 12px 35px #0006}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;color:#05304e;background:linear-gradient(145deg,#5df5ed,#087dbd);box-shadow:inset 4px 4px 10px #ffffff88,inset -5px -6px 12px #003e7199,0 10px 28px #00d9ef44}
+.brand h1{margin:0;font-size:27px}.brand p{margin:5px 0 0;font-size:12px;color:#b8e9f7}.header-tag{text-align:right;color:#b7edf7;font-size:11px;line-height:1.7}
+.container{max-width:1320px;margin:30px auto;padding:0 22px 30px}
+.glass,.panel{background:linear-gradient(145deg,#144264bd,#051b37d9);border:1px solid var(--border);border-radius:22px;box-shadow:0 22px 60px #0006,inset 1px 1px 0 #ffffff16;backdrop-filter:blur(18px)}
+.welcome{padding:27px 30px;margin-bottom:25px}.welcome h2,h2{color:#e9fbff}.welcome p,p{color:#b9d4e5;line-height:1.6}
+.steps,.tabs,.actions{display:flex;flex-wrap:wrap;gap:10px}
+.step{padding:9px 14px;border-radius:20px;font-size:12px;background:linear-gradient(135deg,#1cb7c633,#124b70aa);border:1px solid #62e6ee40;color:#aaf9f2}
+.tabs{margin-bottom:20px}.tabs button,.btn{border:1px solid #74dcf533;border-radius:12px;padding:13px 18px;cursor:pointer;font-weight:bold;transition:.2s}
+.tabs button{background:linear-gradient(145deg,#1e496be6,#082240f2);color:#c4deed;box-shadow:0 8px 20px #0005}.tabs button.active,.btn{background:linear-gradient(120deg,#087eaa,#12b9c7);color:white;box-shadow:0 8px 24px #00b9cf44}
+.tabs button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.panel{display:none;padding:30px;min-height:420px}.panel.active{display:block;animation:show .3s ease}
+@keyframes show{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+h3{color:#62e8e4;margin-top:25px}label{display:block;color:#d9f2ff;font-size:13px;font-weight:bold;margin:13px 0 7px}
+input,select,textarea{width:100%;padding:12px;color:#e9faff;background:#03162ebd;border:1px solid #70daf24d;border-radius:11px;font-size:14px;box-shadow:inset 0 3px 10px #0004}
+input::placeholder,textarea::placeholder{color:#7899b1}input:focus,select:focus,textarea:focus{outline:none;border-color:#43e4e7;box-shadow:0 0 0 3px #1fcfda24}
+select option{background:#092746;color:white}textarea{min-height:105px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.btn{margin-top:14px}.btn.secondary{background:linear-gradient(145deg,#17496b,#126b82)}
+.result,.step-detail{margin-top:16px;padding:18px;line-height:1.8;background:linear-gradient(145deg,#0b4058bb,#092746dd);border:1px solid #48dce655;border-left:4px solid var(--cyan);border-radius:12px}
+.warning{margin-top:15px;padding:15px;background:#5a421b55;border:1px solid #e5b24d66;border-left:4px solid #e3a12a;border-radius:10px;line-height:1.6;color:#ffe8bd}
+.muted{font-size:12px;color:#9bbbd0}hr{border:0;border-top:1px solid var(--border);margin:27px 0}
+.table-wrap{overflow-x:auto;border:1px solid #6dd9ed38;border-radius:12px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px;border:1px solid #6dd9ed38;text-align:center;color:#e4f5ff}
+th{background:#10466a;color:#c9faff}td{background:#09274688}
+.chart-box{height:450px;padding:15px;background:#03162e99;border:1px solid var(--border);border-radius:15px}
+#chartArea{display:none;margin-top:25px}footer{text-align:center;padding:25px;color:#91b6ce}
+.voice-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.voice-line textarea{flex:1;min-width:240px}
+.voice-btn{padding:12px 16px;border-radius:11px;background:#087eaa;color:white;border:1px solid var(--border);cursor:pointer}
+.hidden{display:none!important}
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 18% 15%,#176d91,#0b315d 42%,#061329)}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;border:1px solid #8cefff55;border-radius:50%;box-shadow:0 0 75px #16d8ef33}
+.welcome-screen:before{width:480px;height:480px;right:-130px;top:-160px}.welcome-screen:after{width:330px;height:330px;left:-100px;bottom:-120px}
+.welcome-card{position:relative;z-index:1;width:min(540px,100%);padding:40px 36px;border:1px solid #b8f6ff55;border-radius:28px;background:linear-gradient(145deg,#ffffff22,#ffffff09);backdrop-filter:blur(18px);box-shadow:0 30px 90px #0007;text-align:center}
+.welcome-logo{width:86px;height:86px;margin:0 auto 18px;border-radius:25px;display:grid;place-items:center;font-size:46px;background:linear-gradient(145deg,#3be4ed,#0875b7);box-shadow:inset 5px 5px 12px #ffffff77,0 15px 32px #00d9ef55}
+.welcome-card h1{font-size:clamp(34px,7vw,50px);margin:0;color:white}.welcome-card h1 span{color:#55e9f3}
+.welcome-card .tagline{color:#c6eff8;margin:12px 0 26px}.welcome-card label{text-align:left}.welcome-card input{background:#ffffffed;color:#102b46}
+.welcome-actions{display:flex;gap:10px;margin-top:14px}.welcome-actions button{flex:1}.welcome-note{font-size:11px;color:#c1e8f2;margin-top:16px}
+@media(max-width:650px){header{padding:14px 18px}.brand h1{font-size:21px}.header-tag{display:none}.panel{padding:18px}.welcome-card{padding:30px 20px}.chart-box{height:340px}.welcome-actions{flex-direction:column}}
 </style>
 </head>
-
 <body>
 
+<section id="welcomeScreen" class="welcome-screen">
+ <div class="welcome-card">
+  <div class="welcome-logo">⚗</div>
+  <h1>dilution<span>Xpert</span></h1>
+  <p class="tagline">Smart Dilution. Precise Analysis. Reliable Research.</p>
+  <label for="userName">Enter your name to continue</label>
+  <input id="userName" placeholder="Your name">
+  <div class="welcome-actions">
+   <button class="btn" id="enterBtn">Enter dilutionXpert →</button>
+   <button class="btn secondary" id="muteBtn">🔊 Voice On</button>
+  </div>
+  <div class="welcome-note">Personalized welcome only; not password authentication.</div>
+ </div>
+</section>
+
+<div id="mainApp" class="hidden">
 <header>
- <div class="brand">
-  <div class="logo">⚗</div>
-  <div>
-   <h1>DilutionXpert</h1>
-   <p>Advanced Pharmaceutical Dilution &amp; UV Analysis Software</p>
-  </div>
- </div>
- <div class="header-tag">
-  SMART DILUTION<br>
-  PRECISE ANALYSIS<br>
-  RELIABLE RESEARCH
- </div>
+ <div class="brand"><div class="logo">⚗</div><div><h1>dilutionXpert</h1><p>Advanced Pharmaceutical Dilution &amp; UV Analysis Software</p></div></div>
+ <div class="header-tag">SMART DILUTION<br>PRECISE ANALYSIS<br>RELIABLE RESEARCH</div>
 </header>
+<main class="container">
+ <section class="welcome glass">
+  <h2 id="greeting">Welcome to dilutionXpert</h2>
+  <p>Your pharmaceutical research assistant for stock preparation, dilution calculations and UV calibration analysis.</p>
+  <div class="steps"><span class="step">01 · Question Analysis</span><span class="step">02 · Stock Preparation</span><span class="step">03 · Dilution Planning</span><span class="step">04 · UV Calibration</span></div>
+ </section>
+ <nav class="tabs">
+  <button class="active" data-tab="question">Question Analysis</button>
+  <button data-tab="stock">Stock Preparation &amp; Dilution</button>
+  <button data-tab="uv">UV Calibration Curve</button>
+ </nav>
 
-<div class="container">
+ <section id="question" class="panel active">
+  <h2>Question Analysis</h2>
+  <p>Enter your preparation requirement in English or use voice input. The software extracts the details and explains the proposed method development and validation workflow.</p>
+  <label>Your Question</label>
+  <div class="voice-line"><textarea id="questionText" placeholder="I want to make 10 mg Deflazacort in 10 mL methanol"></textarea><button class="voice-btn" id="micBtn">🎙 Speak</button></div>
+  <p class="muted" id="voiceStatus">Voice recognition depends on browser support and microphone permission.</p>
+  <button class="btn" id="analyzeBtn">Analyze My Question</button>
+  <div id="analysisResult"></div>
+  <button class="btn hidden" id="goStock">Continue to Stock Preparation →</button>
+ </section>
 
-<div class="welcome">
- <h2>Welcome to DilutionXpert</h2>
- <p>Your pharmaceutical research assistant for stock preparation, dilution calculations and UV calibration analysis.</p>
- <div class="steps">
-  <span class="step">01 · Question Analysis</span>
-  <span class="step">02 · Stock Preparation</span>
-  <span class="step">03 · Dilution Planning</span>
-  <span class="step">04 · UV Calibration</span>
- </div>
+ <section id="stock" class="panel">
+  <h2>Stock Preparation &amp; Dilution</h2>
+  <p>Review and edit the extracted preparation details before calculations.</p>
+  <h3>1. Primary Stock Preparation</h3>
+  <div class="grid">
+   <div><label>Drug / Analyte Name</label><input id="drug" placeholder="Deflazacort"></div>
+   <div><label>Drug Quantity</label><input id="mass" type="number" step="any"></div>
+   <div><label>Mass Unit</label><select id="massUnit"><option value="g">g</option><option value="mg" selected>mg</option><option value="ug">µg</option><option value="ng">ng</option></select></div>
+   <div><label>Final Volume (mL)</label><input id="primaryVolume" type="number" value="10" step="any"></div>
+   <div><label>Solvent / Diluent</label><input id="solventName" placeholder="Methanol"></div>
+  </div>
+  <button class="btn" id="primaryBtn">Calculate Primary Stock</button>
+  <div id="primaryOutput"></div>
+  <hr>
+  <h3>2. Secondary Stock Preparation</h3>
+  <div class="grid">
+   <div><label>Source Concentration (µg/mL)</label><input id="secondaryC1" type="number" value="1000"></div>
+   <div><label>Target Concentration (µg/mL)</label><input id="secondaryC2" type="number" value="100"></div>
+   <div><label>Final Volume (mL)</label><input id="secondaryV2" type="number" value="10"></div>
+  </div>
+  <button class="btn" id="secondaryBtn">Calculate Secondary Stock</button><div id="secondaryOutput"></div>
+  <hr>
+  <h3>3. Tertiary Stock Preparation</h3>
+  <div class="grid">
+   <div><label>Source Concentration (µg/mL)</label><input id="tertiaryC1" type="number" value="100"></div>
+   <div><label>Target Concentration (µg/mL)</label><input id="tertiaryC2" type="number" value="10"></div>
+   <div><label>Final Volume (mL)</label><input id="tertiaryV2" type="number" value="10"></div>
+  </div>
+  <button class="btn" id="tertiaryBtn">Calculate Tertiary Stock</button><div id="tertiaryOutput"></div>
+  <hr>
+  <h3>4. Dilution Planning</h3>
+  <div class="grid">
+   <div><label>Source Stock</label><select id="sourceStock"><option value="primary">Primary Stock</option><option value="secondary" selected>Secondary Stock</option><option value="tertiary">Tertiary Stock</option></select></div>
+   <div><label>Target Unit</label><select id="targetUnit"><option value="ug">µg/mL</option><option value="mg">mg/mL</option></select></div>
+   <div><label>Final Make-up Volume (mL)</label><input id="dilutionFinalVolume" type="number" value="10"></div>
+  </div>
+  <label>Target Concentrations (comma separated)</label><input id="targetList" placeholder="2, 4, 6, 8, 10">
+  <button class="btn" id="dilutionBtn">Generate Dilution Plan</button>
+  <div id="dilutionOutput"></div>
+ </section>
+
+ <section id="uv" class="panel">
+  <h2>UV Calibration Curve Analysis</h2>
+  <p>Upload your instrument PDF for automatic extraction or enter readings manually. Verify imported data against the original report.</p>
+  <h3>Upload UV PDF Report</h3>
+  <label>Select UV PDF</label><input id="pdfFile" type="file" accept=".pdf,application/pdf">
+  <button class="btn" id="readPdfBtn">Extract PDF &amp; Auto-Fill Readings</button>
+  <div id="pdfStatus"></div>
+  <hr>
+  <h3>Excel / CSV Import</h3>
+  <label>Select Excel / CSV file</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv">
+  <button class="btn" id="readExcelBtn">Import Excel / CSV</button><div id="uploadStatus"></div>
+  <hr>
+  <h3>Manual Triplicate Entry</h3>
+  <label>Number of standards</label><input id="standardCount" type="number" min="2" max="30" value="6">
+  <button class="btn secondary" id="createRowsBtn">Create Entry Rows</button>
+  <div class="table-wrap"><table><thead><tr><th>Concentration (µg/mL)</th><th>Abs 1</th><th>Abs 2</th><th>Abs 3</th></tr></thead><tbody id="uvRows"></tbody></table></div>
+  <button class="btn" id="calculateUVBtn">Calculate Calibration Curve</button>
+  <div id="uvOutput"></div>
+  <div id="chartArea"><h3>Calibration Graph</h3><div class="chart-box"><canvas id="calibrationChart"></canvas></div>
+   <div class="actions"><button class="btn" id="pngBtn">Export High-Resolution PNG</button><button class="btn" id="excelBtn">Export Excel</button><button class="btn" id="pdfReportBtn">Export PDF Report with Graph</button></div>
+  </div>
+ </section>
+</main>
+<footer>dilutionXpert · Smart Dilution. Precise Analysis. Reliable Research.</footer>
 </div>
-
-<div class="tabs">
- <button class="active" data-tab="question">Question Analysis</button>
- <button data-tab="stock">Stock Preparation &amp; Dilution</button>
- <button data-tab="uv">UV Calibration Curve</button>
-</div>
-
-<!-- QUESTION ANALYSIS -->
-<section id="question" class="panel active">
-
- <h2>Tell Us What You Want to Prepare</h2>
- <p>Enter your pharmaceutical preparation requirement in English. The software will identify supported quantities, units and concentrations. Review the interpretation before proceeding.</p>
-
- <label>Enter Your Question</label>
- <textarea id="questionText" placeholder="Example: I want to prepare 10 mg of Deflazacort in 10 mL to make a primary stock of 1000 µg/mL. Then prepare 100 µg/mL secondary stock and 10 µg/mL tertiary stock, each with 10 mL final volume."></textarea>
-
- <button class="btn" id="analyzeBtn">Analyze My Question</button>
-
- <div id="analysisResult"></div>
-
- <div id="continueArea" style="display:none">
-  <button class="btn dark" id="goStock">Let's Make the Stock Solution →</button>
- </div>
-
-</section>
-
-<!-- STOCK PREPARATION -->
-<section id="stock" class="panel">
-
- <h2>Stock Preparation &amp; Dilution</h2>
- <p>Review the values analyzed from your question. You can manually edit every field before calculating.</p>
-
- <h3>1. Primary Stock Preparation</h3>
-
- <div class="grid">
-  <div>
-   <label>Drug / Analyte Name</label>
-   <input id="drug" placeholder="e.g. Deflazacort">
-  </div>
-  <div>
-   <label>Drug Quantity</label>
-   <input id="mass" type="number" min="0" step="any">
-  </div>
-  <div>
-   <label>Mass Unit</label>
-   <select id="massUnit">
-    <option value="g">g</option>
-    <option value="mg" selected>mg</option>
-    <option value="ug">µg</option>
-    <option value="ng">ng</option>
-   </select>
-  </div>
-  <div>
-   <label>Final Volume (mL)</label>
-   <input id="primaryVolume" type="number" min="0" step="any" value="10">
-  </div>
-  <div>
-   <label>Target Primary Concentration (µg/mL) - optional</label>
-   <input id="primaryTarget" type="number" min="0" step="any" placeholder="Auto calculated">
-  </div>
- </div>
-
- <button class="btn" id="primaryBtn">Calculate Primary Stock</button>
- <div id="primaryOutput"></div>
-
- <hr>
-
- <h3>2. Secondary Stock Preparation</h3>
- <div class="grid">
-  <div>
-   <label>Source Concentration (µg/mL)</label>
-   <input id="secondaryC1" type="number" step="any" value="1000">
-  </div>
-  <div>
-   <label>Target Concentration (µg/mL)</label>
-   <input id="secondaryC2" type="number" step="any" value="100">
-  </div>
-  <div>
-   <label>Final Volume (mL)</label>
-   <input id="secondaryV2" type="number" step="any" value="10">
-  </div>
- </div>
-
- <button class="btn" id="secondaryBtn">Calculate Secondary Stock</button>
- <div id="secondaryOutput"></div>
-
- <hr>
-
- <h3>3. Tertiary Stock Preparation</h3>
- <div class="grid">
-  <div>
-   <label>Source Concentration (µg/mL)</label>
-   <input id="tertiaryC1" type="number" step="any" value="100">
-  </div>
-  <div>
-   <label>Target Concentration (µg/mL)</label>
-   <input id="tertiaryC2" type="number" step="any" value="10">
-  </div>
-  <div>
-   <label>Final Volume (mL)</label>
-   <input id="tertiaryV2" type="number" step="any" value="10">
-  </div>
- </div>
-
- <button class="btn" id="tertiaryBtn">Calculate Tertiary Stock</button>
- <div id="tertiaryOutput"></div>
-
- <hr>
-
- <h3>4. Serial / Volumetric Dilution</h3>
-
- <div class="grid">
-  <div>
-   <label>Select Source Stock</label>
-   <select id="sourceStock">
-    <option value="primary">Primary Stock</option>
-    <option value="secondary" selected>Secondary Stock</option>
-    <option value="tertiary">Tertiary Stock</option>
-   </select>
-  </div>
-
-  <div>
-   <label>Target Concentration Unit</label>
-   <select id="targetUnit">
-    <option value="ug" selected>µg/mL</option>
-    <option value="mg">mg/mL</option>
-   </select>
-  </div>
-
-  <div>
-   <label>Final Make-up Volume for Each Dilution (mL)</label>
-   <input id="dilutionFinalVolume" type="number" value="10" min="0.000001" step="any">
-  </div>
- </div>
-
- <label>Target Concentrations (numbers separated by commas)</label>
- <input id="targetList" placeholder="Example: 2, 4, 6, 8, 10">
-
- <p class="muted">
-  Enter numbers only. Select the concentration unit above. The software identifies the dilution approach from the order of your target concentrations. A strictly decreasing sequence is treated as serial dilution; other sequences are treated as independent volumetric dilutions.
- </p>
-
- <button class="btn" id="dilutionBtn">Analyze &amp; Generate Dilution Table</button>
- <div id="dilutionOutput"></div>
-
-</section>
-
-<!-- UV CALIBRATION -->
-<section id="uv" class="panel">
-
- <h2>UV Calibration Curve Analysis</h2>
- <p>Upload your UV spectrophotometer data or enter triplicate absorbance readings manually. The software calculates the mean of the three readings and uses the mean values for regression.</p>
-
- <h3>Option A: Upload Excel / CSV Data</h3>
-
- <label>Select UV Data File (.xlsx, .xls, .csv)</label>
- <input id="excelFile" type="file" accept=".xlsx,.xls,.csv">
-
- <p class="muted">
-  Recommended columns: Concentration, Absorbance 1, Absorbance 2, Absorbance 3. The first four columns can also be used if headers are different.
- </p>
-
- <button class="btn" id="readExcelBtn">Upload &amp; Read Data</button>
- <div id="uploadStatus"></div>
-
- <hr>
-
- <h3>Option B: Upload UV PDF Report</h3>
- <label>Select UV Spectrophotometer PDF</label>
- <input id="pdfFile" type="file" accept=".pdf,application/pdf">
-
- <button class="btn" id="readPdfBtn">Read PDF Text</button>
-
- <label>Extracted PDF Text (review before use)</label>
- <textarea id="pdfText" placeholder="Extracted PDF text will appear here."></textarea>
-
- <button class="btn secondary" id="importPdfBtn">Try Importing Triplicate Data</button>
-
- <div class="warning">
-  PDF extraction depends on the instrument report layout. Always check extracted values against the original instrument report before using them.
- </div>
-
- <hr>
-
- <h3>Option C: Manual Triplicate Entry</h3>
-
- <div class="grid">
-  <div>
-   <label>Number of Standards</label>
-   <input id="standardCount" type="number" value="6" min="2" max="30">
-  </div>
- </div>
-
- <button class="btn secondary" id="createRowsBtn">Create Manual Entry Rows</button>
-
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>Concentration (µg/mL)</th>
-     <th>Absorbance 1</th>
-     <th>Absorbance 2</th>
-     <th>Absorbance 3</th>
-    </tr>
-   </thead>
-   <tbody id="uvRows"></tbody>
-  </table>
- </div>
-
- <button class="btn" id="calculateUVBtn">Calculate UV Calibration</button>
-
- <div id="uvOutput"></div>
-
- <div id="chartArea">
-  <h3>UV Calibration Curve</h3>
-  <div class="chart-box">
-   <canvas id="calibrationChart"></canvas>
-  </div>
-
-  <div class="actions">
-   <button class="btn" id="pngBtn">Download High-Resolution PNG</button>
-   <button class="btn" id="excelBtn">Download Excel Results</button>
-   <button class="btn" id="pdfReportBtn">Download PDF Report</button>
-  </div>
- </div>
-
-</section>
-</div>
-
-<footer>
- <strong>DilutionXpert</strong><br>
- Smart Dilution. Precise Analysis. Reliable Research.
-</footer>
 
 <script>
 "use strict";
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const $=id=>document.getElementById(id);
+let voiceEnabled=true,lastPrimary=null,lastSecondary=null,lastTertiary=null,plan=null,uvData=[],uvStats=null,chart=null;
 
-if(window.pdfjsLib){
- pdfjsLib.GlobalWorkerOptions.workerSrc =
- "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-}
+function speak(t){if(!voiceEnabled||!window.speechSynthesis)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}
+$("muteBtn").onclick=()=>{voiceEnabled=!voiceEnabled;$("muteBtn").textContent=voiceEnabled?"🔊 Voice On":"🔇 Voice Off";if(!voiceEnabled&&speechSynthesis)speechSynthesis.cancel()};
+function enter(){let n=$("userName").value.trim();if(!n){alert("Enter your name");return}$("welcomeScreen").classList.add("hidden");$("mainApp").classList.remove("hidden");$("greeting").textContent="Welcome, "+n;speak("Welcome "+n+" to dilutionXpert")}
+$("enterBtn").onclick=enter;$("userName").onkeydown=e=>{if(e.key==="Enter")enter()};
+function tab(id){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$("micBtn").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("voiceStatus").textContent="Speech recognition is not supported by this browser.";return}let r=new SR();r.lang="en-US";r.onresult=e=>$("questionText").value=e.results[0][0].transcript;r.onerror=e=>$("voiceStatus").textContent="Microphone error: "+e.error;r.start();$("voiceStatus").textContent="Listening..."};
+const fmt=(n,d=4)=>Number(n).toFixed(d),num=id=>Number($(id).value),positive=(...v)=>v.every(x=>Number.isFinite(x)&&x>0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const factors={g:1e6,mg:1000,ug:1,ng:.001};
+function aliquot(c1,c2,v){if(!positive(c1,c2,v))throw Error("Enter positive concentrations and volume.");if(c2>c1)throw Error("Target concentration cannot exceed source concentration.");return c2*v/c1}
+function selectedSource(){return $("sourceStock").value==="primary"?lastPrimary:$("sourceStock").value==="secondary"?lastSecondary:lastTertiary}
 
-const $ = id => document.getElementById(id);
-
-let lastPrimary = null;
-let lastSecondary = null;
-let lastTertiary = null;
-let analyzedPlan = null;
-let uvData = [];
-let uvRegression = null;
-let chart = null;
-
-function fmt(x,d=4){
- return Number(x).toFixed(d);
-}
-
-function positive(...values){
- return values.every(v=>Number.isFinite(v)&&v>0);
-}
-
-function number(id){
- return Number($(id).value);
-}
-
-function cleanHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-function massFactor(unit){
- return {g:1000000,mg:1000,ug:1,ng:0.001}[unit];
-}
-
-function concentrationFromMass(mass,unit,volume){
- return mass*massFactor(unit)/volume;
-}
-
-function toMicrogram(value,unit){
- return unit==="mg"?value*1000:value;
-}
-
-function dilutionAliquot(c1,c2,v2){
- if(!positive(c1,c2,v2)){
-  throw Error("All concentrations and volumes must be positive.");
- }
- if(c2>c1){
-  throw Error("A dilution cannot produce a concentration higher than its source stock.");
- }
- const v1=c2*v2/c1;
- if(v1>v2+1e-10){
-  throw Error("Calculated aliquot exceeds final volume.");
- }
- return v1;
-}
-
-function getSourceConcentration(){
- const source=$("sourceStock").value;
- if(source==="primary")return lastPrimary;
- if(source==="secondary")return lastSecondary;
- if(source==="tertiary")return lastTertiary;
- return null;
-}
-
-// NAVIGATION
-function openTab(id){
- document.querySelectorAll(".tabs button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.tab===id);
- });
- document.querySelectorAll(".panel").forEach(p=>{
-  p.classList.toggle("active",p.id===id);
- });
-}
-
-document.querySelectorAll("[data-tab]").forEach(button=>{
- button.addEventListener("click",()=>{
-  openTab(button.dataset.tab);
- });
-});
-
-// QUESTION ANALYSIS
-function analyzeQuestion(){
- const q=$("questionText").value.trim();
-
- if(q.length<10){
-  alert("Please enter a more detailed preparation question.");
-  return;
- }
-
- const plan={
-  drug:"",
-  mass:null,
-  unit:"mg",
-  volume:null,
-  target:null,
-  secondary:null,
-  tertiary:null,
-  finalVolume:10,
-  targets:[]
- };
-
- const drugMatch=q.match(/(?:drug|analyte|of)\s+([A-Za-z][A-Za-z0-9-]{2,})/i);
- if(drugMatch)plan.drug=drugMatch[1];
-
- const massMatch=q.match(/(\d+(?:\.\d+)?)\s*(mg|ug|µg|mcg|g|ng)\s+(?:of\s+[\w-]+\s+)?(?:in|into|with|to)\s+(\d+(?:\.\d+)?)\s*m[lL]\b/i);
-
- if(massMatch){
-  plan.mass=Number(massMatch[1]);
-  plan.unit=massMatch[2].toLowerCase().replace("µg","ug").replace("mcg","ug");
-  plan.volume=Number(massMatch[3]);
- }
-
- const primaryMatch=q.match(/(?:primary\s+stock\s+(?:of|at)?|target\s+concentration\s*(?:of|=)?|concentration\s*(?:of|=)?|to)\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
-
- if(primaryMatch){
-  plan.target=Number(primaryMatch[1])*(primaryMatch[2].toLowerCase()==="mg"?1000:1);
- }
-
- const secMatch=q.match(/secondary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
-
- if(secMatch){
-  plan.secondary=Number(secMatch[1])*(secMatch[2].toLowerCase()==="mg"?1000:1);
- }
-
- const terMatch=q.match(/tertiary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*m[lL]/i);
-
- if(terMatch){
-  plan.tertiary=Number(terMatch[1])*(terMatch[2].toLowerCase()==="mg"?1000:1);
- }
-
- const volMatch=q.match(/(?:final\s+volume|each\s+with|volume\s+of)\s*(\d+(?:\.\d+)?)\s*m[lL]/i);
- if(volMatch)plan.finalVolume=Number(volMatch[1]);
-
- const targetMatch=q.match(/(?:dilutions?|targets?|concentrations?)\s*(?:of|:)?\s*((?:\d+(?:\.\d+)?\s*,?\s*){2,})\s*(?:µg|ug|mcg)\/m[lL]/i);
-
- if(targetMatch){
-  plan.targets=targetMatch[1].split(",").map(x=>Number(x.trim())).filter(x=>x>0);
- }
-
- let notes=[];
- let issues=[];
- let calculated=null;
-
- if(plan.mass!==null&&plan.volume!==null){
-  calculated=concentrationFromMass(plan.mass,plan.unit,plan.volume);
-  notes.push("Calculated primary concentration: "+fmt(calculated)+" µg/mL.");
-
-  if(plan.target!==null&&Math.abs(calculated-plan.target)/calculated>0.01){
-   issues.push("The mass/volume result does not match the stated primary target. Please verify the values.");
-  }
- }else{
-  issues.push("Drug quantity and preparation volume were not both identified. Enter them manually in Stock Preparation.");
- }
-
- if(plan.secondary!==null)notes.push("Secondary target detected: "+fmt(plan.secondary)+" µg/mL.");
- if(plan.tertiary!==null)notes.push("Tertiary target detected: "+fmt(plan.tertiary)+" µg/mL.");
- if(plan.targets.length)notes.push("Additional dilution targets detected: "+plan.targets.join(", ")+" µg/mL.");
-
- if(!plan.drug)plan.drug="Your analyte";
-
- analyzedPlan=plan;
-
- let html=`
- <div class="result">
-  <h3>Question Analysis</h3>
-  <strong>What I understood:</strong><br>
-  Analyte: ${cleanHTML(plan.drug)}<br>
-  Drug quantity: ${plan.mass===null?"Not identified":plan.mass+" "+cleanHTML(plan.unit)}<br>
-  Preparation volume: ${plan.volume===null?"Not identified":plan.volume+" mL"}<br>
-  ${plan.target===null?"":"Stated primary target: "+fmt(plan.target)+" µg/mL<br>"}
-  ${notes.map(cleanHTML).join("<br>")}
-  <hr>
-  <strong>Proposed preparation workflow:</strong><br>
-  1. Calculate the primary stock concentration from drug mass and preparation volume.<br>
-  2. Prepare secondary stock using C₁V₁ = C₂V₂.<br>
-  3. Prepare tertiary stock if required.<br>
-  4. Generate the dilution plan using the selected source stock and target concentrations.
- </div>`;
-
- if(issues.length){
-  html+=`<div class="warning"><strong>Please review:</strong><br>${issues.map(cleanHTML).join("<br>")}</div>`;
- }
-
- $("analysisResult").innerHTML=html;
- $("continueArea").style.display="block";
-}
-
-$("analyzeBtn").addEventListener("click",analyzeQuestion);
-
-$("goStock").addEventListener("click",()=>{
- if(!analyzedPlan)return;
-
- const p=analyzedPlan;
-
- $("drug").value=p.drug||"";
- if(p.mass!==null)$("mass").value=p.mass;
- $("massUnit").value=p.unit;
- if(p.volume!==null)$("primaryVolume").value=p.volume;
- if(p.target!==null)$("primaryTarget").value=p.target;
- if(p.secondary!==null)$("secondaryC2").value=p.secondary;
- if(p.tertiary!==null)$("tertiaryC2").value=p.tertiary;
-
- $("secondaryV2").value=p.finalVolume;
- $("tertiaryV2").value=p.finalVolume;
- $("dilutionFinalVolume").value=p.finalVolume;
-
- if(p.targets.length)$("targetList").value=p.targets.join(", ");
-
- openTab("stock");
-});
+// QUESTION INTERPRETATION
+$("analyzeBtn").onclick=()=>{
+ const q=$("questionText").value.trim();if(q.length<5){alert("Enter your preparation question.");return}
+ let p={drug:"",mass:null,unit:"mg",volume:null,solvent:"",secondary:null,tertiary:null,targets:[],finalVolume:10};
+ const known=["deflazacort","artemether","arteether","resveratrol","mycophenolate mofetil","siponimod","clopidogrel","simvastatin","curcumin","piperine"];
+ let low=q.toLowerCase();p.drug=known.find(x=>low.includes(x))||"";
+ if(p.drug)p.drug=p.drug.replace(/\b\w/g,c=>c.toUpperCase());
+ if(!p.drug){let dm=q.match(/\b(?:drug|analyte|of|make|prepare)\s+([A-Za-z][A-Za-z-]+)/i);if(dm)p.drug=dm[1]}
+ let m=q.match(/(\d+(?:\.\d+)?)\s*(mg|ug|µg|mcg|g|ng)\s+(?:of\s+)?([A-Za-z][A-Za-z-]+)?\s*(?:in|into|using|with)\s+(\d+(?:\.\d+)?)\s*mL\s+([A-Za-z][A-Za-z-]*)/i);
+ if(!m)m=q.match(/(\d+(?:\.\d+)?)\s*(mg|ug|µg|mcg|g|ng)\s+(?:of\s+)?([A-Za-z][A-Za-z-]+)?\s+(?:in|into)\s+(\d+(?:\.\d+)?)\s*mL/i);
+ if(m){p.mass=+m[1];p.unit=m[2].toLowerCase().replace("µg","ug").replace("mcg","ug");if(!p.drug&&m[3])p.drug=m[3];p.volume=+m[4];if(m[5])p.solvent=m[5]}
+ if(!p.solvent){let sm=q.match(/\b(methanol|ethanol|water|purified water|distilled water|acetonitrile|DMSO|DMF|PBS)\b/i);if(sm)p.solvent=sm[1]}
+ let s=q.match(/secondary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*mL/i);if(s)p.secondary=+s[1]*(s[2].toLowerCase()==="mg"?1000:1);
+ let t=q.match(/tertiary(?:\s+stock)?\s*(?:of|at|=)?\s*(\d+(?:\.\d+)?)\s*(µg|ug|mcg|mg)\s*\/\s*mL/i);if(t)p.tertiary=+t[1]*(t[2].toLowerCase()==="mg"?1000:1);
+ let v=q.match(/(?:final\s+volume|each\s+with|volume\s+of)\s*(\d+(?:\.\d+)?)\s*mL/i);if(v)p.finalVolume=+v[1];
+ plan=p;
+ let c=p.mass!==null&&p.volume!==null?p.mass*factors[p.unit]/p.volume:null;
+ $("analysisResult").innerHTML=`<div class="result"><h3>Question Interpretation</h3>
+ <b>Drug / analyte:</b> ${esc(p.drug||"Needs confirmation")}<br>
+ <b>Quantity:</b> ${p.mass===null?"Needs confirmation":p.mass+" "+p.unit}<br>
+ <b>Final volume:</b> ${p.volume===null?"Needs confirmation":p.volume+" mL"}<br>
+ <b>Solvent:</b> ${esc(p.solvent||"Needs confirmation")}<br>
+ <b>Calculated primary concentration:</b> ${c===null?"Cannot calculate":fmt(c)+" µg/mL"}
+ <hr><h3>Method Development — Easy Steps</h3>
+ 1. Confirm drug identity, quantity, solvent and final volume.<br>
+ 2. Prepare primary stock and calculate concentration from mass/volume.<br>
+ 3. Check solvent suitability, drug solubility and solution stability experimentally.<br>
+ 4. Select UV wavelength (λmax), blank, calibration range and working standards.<br>
+ 5. Prepare standards using C₁V₁ = C₂V₂ and record absorbance.
+ <hr><h3>Method Validation — Easy Steps</h3>
+ 1. Specificity: check interference from solvent or matrix.<br>
+ 2. Linearity and range: assess response across the intended range.<br>
+ 3. Accuracy: perform recovery studies at suitable levels.<br>
+ 4. Precision: evaluate repeatability and intermediate precision.<br>
+ 5. LOD/LOQ and robustness, where applicable to the intended method.
+ <hr><b>For your entered question:</b> ${p.drug?esc(p.drug):"Confirm the drug"}; ${p.mass===null?"confirm quantity":p.mass+" "+p.unit}; ${p.volume===null?"confirm final volume":p.volume+" mL"}; ${p.solvent?esc(p.solvent):"confirm solvent"}. ${c===null?"Complete missing details before calculation.":"The nominal concentration is "+fmt(c)+" µg/mL."}</div>
+ <div class="warning">This is a proposed workflow, not proof of solubility, stability or a validated analytical method. Verify the details experimentally.</div>`;
+ $("goStock").classList.remove("hidden");
+};
+$("goStock").onclick=()=>{if(!plan)return;$("drug").value=plan.drug;$("mass").value=plan.mass??"";$("massUnit").value=plan.unit;$("primaryVolume").value=plan.volume??10;$("solventName").value=plan.solvent;if(plan.secondary)$("secondaryC2").value=plan.secondary;if(plan.tertiary)$("tertiaryC2").value=plan.tertiary;$("secondaryV2").value=plan.finalVolume;$("tertiaryV2").value=plan.finalVolume;tab("stock")};
 
 // PRIMARY STOCK
-$("primaryBtn").addEventListener("click",()=>{
- const m=number("mass");
- const v=number("primaryVolume");
- const unit=$("massUnit").value;
+$("primaryBtn").onclick=()=>{
+ let m=num("mass"),v=num("primaryVolume"),u=$("massUnit").value;if(!positive(m,v)){alert("Enter valid drug quantity and volume.");return}
+ lastPrimary=m*factors[u]/v;$("secondaryC1").value=lastPrimary;
+ $("primaryOutput").innerHTML=`<div class="result"><b>Primary Stock Concentration: ${fmt(lastPrimary)} µg/mL</b><br>Drug mass: ${fmt(m*factors[u])} µg<br>Final volume: ${v} mL<br>Concentration = mass / volume = ${fmt(lastPrimary)} µg/mL<br><br><b>Preparation steps:</b><br>1. Accurately weigh ${m} ${u} of ${esc($("drug").value||"the drug")}.<br>2. Dissolve in a portion of ${esc($("solventName").value||"a suitable verified solvent")}.<br>3. Transfer quantitatively into a ${v} mL volumetric flask and rinse the vessel.<br>4. Make up to the calibration mark and mix. Do not add the entire final volume of solvent before making up to the mark.</div>`;
+};
 
- if(!positive(m,v)){
-  alert("Enter valid positive drug quantity and final volume.");
-  return;
- }
+// SECONDARY
+$("secondaryBtn").onclick=()=>{try{let c1=num("secondaryC1"),c2=num("secondaryC2"),v=num("secondaryV2"),a=aliquot(c1,c2,v);lastSecondary=c2;$("tertiaryC1").value=c2;$("secondaryOutput").innerHTML=`<div class="result"><b>Secondary Stock: ${fmt(c2)} µg/mL</b><br>C₁V₁ = C₂V₂<br>V₁ = (${c2} × ${v}) / ${c1} = <b>${fmt(a)} mL</b><br>Take ${fmt(a)} mL of primary stock, transfer to volumetric flask, then make up to ${v} mL with selected diluent. Mix well.</div>`}catch(e){$("secondaryOutput").innerHTML=`<div class="warning">${esc(e.message)}</div>`}};
+$("tertiaryBtn").onclick=()=>{try{let c1=num("tertiaryC1"),c2=num("tertiaryC2"),v=num("tertiaryV2"),a=aliquot(c1,c2,v);lastTertiary=c2;$("tertiaryOutput").innerHTML=`<div class="result"><b>Tertiary Stock: ${fmt(c2)} µg/mL</b><br>C₁V₁ = C₂V₂<br>V₁ = (${c2} × ${v}) / ${c1} = <b>${fmt(a)} mL</b><br>Take ${fmt(a)} mL of secondary stock, transfer to volumetric flask, then make up to ${v} mL with selected diluent. Mix well.</div>`}catch(e){$("tertiaryOutput").innerHTML=`<div class="warning">${esc(e.message)}</div>`}};
 
- const calculated=concentrationFromMass(m,unit,v);
- const stated=number("primaryTarget");
-
- if(stated>0&&Math.abs(stated-calculated)/calculated>0.01){
-  $("primaryOutput").innerHTML=`
-  <div class="warning">
-  Entered target concentration (${fmt(stated)} µg/mL) does not match the calculated concentration (${fmt(calculated)} µg/mL). Please check the values.
-  </div>`;
-  return;
- }
-
- lastPrimary=calculated;
- $("secondaryC1").value=calculated;
-
- $("primaryOutput").innerHTML=`
- <div class="result">
-  <strong>Primary Stock Concentration: ${fmt(calculated)} µg/mL</strong><br>
-  Drug mass = ${m} ${unit} = ${fmt(m*massFactor(unit))} µg<br>
-  Final volume = ${v} mL<br>
-  Concentration = Drug mass (µg) / Final volume (mL)<br>
-  = ${fmt(calculated)} µg/mL<br><br>
-  <strong>Laboratory procedure:</strong><br>
-  1. Accurately weigh ${m} ${unit} of ${cleanHTML($("drug").value||"the analyte")}.<br>
-  2. Dissolve using a suitable, compatible solvent.<br>
-  3. Transfer quantitatively into a ${v} mL volumetric flask.<br>
-  4. Make up to the calibration mark and mix properly.
- </div>`;
-});
-
-// SECONDARY STOCK
-$("secondaryBtn").addEventListener("click",()=>{
+// DILUTION CALCULATION + FIVE COLUMN TABLE
+$("dilutionBtn").onclick=()=>{
  try{
-  const c1=number("secondaryC1");
-  const c2=number("secondaryC2");
-  const v=number("secondaryV2");
-  const a=dilutionAliquot(c1,c2,v);
-
-  lastSecondary=c2;
-  $("tertiaryC1").value=c2;
-
-  $("secondaryOutput").innerHTML=`
-  <div class="result">
-   <strong>Secondary Stock: ${fmt(c2)} µg/mL</strong><br>
-   Source concentration = ${fmt(c1)} µg/mL<br>
-   Target concentration = ${fmt(c2)} µg/mL<br>
-   Final volume = ${fmt(v)} mL<br>
-   Formula: C₁V₁ = C₂V₂<br>
-   V₁ = (C₂ × V₂) / C₁<br>
-   V₁ = (${c2} × ${v}) / ${c1}<br>
-   <strong>Aliquot required = ${fmt(a)} mL</strong><br><br>
-   Pipette ${fmt(a)} mL of primary stock into a suitable volumetric flask and make up to ${fmt(v)} mL with the selected diluent. Mix thoroughly.
-  </div>`;
- }catch(e){
-  $("secondaryOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
- }
-});
-
-// TERTIARY STOCK
-$("tertiaryBtn").addEventListener("click",()=>{
- try{
-  const c1=number("tertiaryC1");
-  const c2=number("tertiaryC2");
-  const v=number("tertiaryV2");
-  const a=dilutionAliquot(c1,c2,v);
-
-  lastTertiary=c2;
-
-  $("tertiaryOutput").innerHTML=`
-  <div class="result">
-   <strong>Tertiary Stock: ${fmt(c2)} µg/mL</strong><br>
-   Source concentration = ${fmt(c1)} µg/mL<br>
-   Target concentration = ${fmt(c2)} µg/mL<br>
-   Final volume = ${fmt(v)} mL<br>
-   Formula: C₁V₁ = C₂V₂<br>
-   V₁ = (C₂ × V₂) / C₁<br>
-   V₁ = (${c2} × ${v}) / ${c1}<br>
-   <strong>Aliquot required = ${fmt(a)} mL</strong><br><br>
-   Pipette ${fmt(a)} mL of secondary stock into a suitable volumetric flask and make up to ${fmt(v)} mL with the selected diluent. Mix thoroughly.
-  </div>`;
- }catch(e){
-  $("tertiaryOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
- }
-});
-
-// AUTOMATIC SERIAL / VOLUMETRIC DILUTION
-$("dilutionBtn").addEventListener("click",()=>{
- try{
-  const sourceC=getSourceConcentration();
-
-  if(!positive(sourceC)){
-   throw Error("Calculate the selected source stock first. Then generate the dilution plan.");
-  }
-
-  const raw=$("targetList").value.trim();
-  if(!raw)throw Error("Enter target concentration numbers separated by commas.");
-
-  const values=raw.split(",").map(x=>x.trim());
-
-  if(values.some(x=>x===""||!Number.isFinite(Number(x))||Number(x)<=0)){
-   throw Error("Enter only positive numbers separated by commas, for example: 2, 4, 6, 8.");
-  }
-
-  const unit=$("targetUnit").value;
-  const targets=values.map(x=>toMicrogram(Number(x),unit));
-  const finalV=number("dilutionFinalVolume");
-
-  if(!positive(finalV))throw Error("Enter a valid positive final make-up volume.");
-
-  const strictlyDecreasing=targets.length>1&&targets.every((v,i)=>i===0||v<targets[i-1]);
-
-  const method=strictlyDecreasing?"Serial dilution":"Independent volumetric dilution";
-  let currentC=sourceC;
-  let rows=[];
-
-  targets.forEach((target,i)=>{
-   const sourceForStep=strictlyDecreasing?currentC:sourceC;
-   const aliquot=dilutionAliquot(sourceForStep,target,finalV);
-
-   rows.push({
-    step:i+1,
-    source:sourceForStep,
-    target:target,
-    aliquot:aliquot,
-    makeUp:finalV,
-    from:strictlyDecreasing?(i===0?"Selected source stock":"Previous dilution"):"Selected source stock"
-   });
-
-   if(strictlyDecreasing)currentC=target;
-  });
-
-  let html=`
-  <div class="result">
-   <strong>Automatically identified method: ${method}</strong><br>
-   Source stock concentration: ${fmt(sourceC)} µg/mL<br>
-   Final make-up volume for each preparation: ${fmt(finalV)} mL<br>
-   Target unit entered: ${unit==="mg"?"mg/mL":"µg/mL"}<br>
-   ${strictlyDecreasing
-    ?"Your target concentrations are in strictly decreasing order. Each new dilution is calculated from the immediately preceding solution."
-    :"Your targets are not in strictly decreasing order. Each concentration is prepared independently from the selected source stock."}
-  </div>
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th>Step</th>
-      <th>Prepared From</th>
-      <th>Source Concentration (µg/mL)</th>
-      <th>Target Concentration (µg/mL)</th>
-      <th>Aliquot to Pipette (mL)</th>
-      <th>Make Up To (mL)</th>
-     </tr>
-    </thead>
-    <tbody>`;
-
-  rows.forEach(r=>{
-   html+=`
-    <tr>
-     <td>${r.step}</td>
-     <td>${r.from}</td>
-     <td>${fmt(r.source)}</td>
-     <td>${fmt(r.target)}</td>
-     <td>${fmt(r.aliquot)}</td>
-     <td>${fmt(r.makeUp)}</td>
-    </tr>`;
-  });
-
-  html+=`
-    </tbody>
-   </table>
-  </div>
-  <div class="result">
-   <strong>Laboratory instructions</strong><br>`;
-
-  rows.forEach(r=>{
-   html+=`
-    <br><strong>Step ${r.step}:</strong><br>
-    1. Pipette ${fmt(r.aliquot)} mL of ${r.from.toLowerCase()} (${fmt(r.source)} µg/mL).<br>
-    2. Transfer into a suitable volumetric flask.<br>
-    3. Add the selected diluent and make up to ${fmt(r.makeUp)} mL.<br>
-    4. Mix thoroughly.<br>`;
-  });
-
-  html+=`
-  </div>
-  <div class="warning">
-   Use a suitable, compatible diluent. “Make up to” means fill to the volumetric calibration mark; do not assume the solvent volume is simply final volume minus aliquot volume. Confirm that the selected source stock and preparation conditions are appropriate for your analyte.
-  </div>`;
-
+  let c1=selectedSource();if(!positive(c1))throw Error("Calculate the selected source stock first.");
+  let targets=$("targetList").value.split(",").map(x=>x.trim()).map(Number);if(!targets.length||targets.some(x=>!Number.isFinite(x)||x<=0))throw Error("Enter positive target concentrations separated by commas.");
+  if($("targetUnit").value==="mg")targets=targets.map(x=>x*1000);
+  let vf=num("dilutionFinalVolume");if(!positive(vf))throw Error("Enter a valid final volume.");
+  let sourceName=$("sourceStock").selectedOptions[0].text,solvent=esc($("solventName").value||"selected compatible diluent");
+  let rows=targets.map(c2=>({c2,v1:aliquot(c1,c2,vf),solvent:vf-aliquot(c1,c2,vf)}));
+  let html="<h3>Individual step-by-step calculations</h3>";
+  rows.forEach((r,i)=>{html+=`<div class="step-detail"><h3>Preparation of ${fmt(r.c2)} µg/mL</h3>
+  <b>Step 1 — Formula:</b> C₁V₁ = C₂V₂<br>
+  <b>Step 2 — Substitution:</b> ${fmt(c1)} × V₁ = ${fmt(r.c2)} × ${fmt(vf)}<br>
+  <b>Step 3 — Calculation:</b> V₁ = (${fmt(r.c2)} × ${fmt(vf)}) / ${fmt(c1)} = <b>${fmt(r.v1,5)} mL</b><br>
+  <b>Step 4 — Laboratory instructions:</b><br>
+  1. Take <b>${fmt(r.v1,5)} mL</b> of ${esc(sourceName)} stock solution.<br>
+  2. Transfer it into a ${fmt(vf)} mL volumetric flask.<br>
+  3. Add some ${solvent} and mix.<br>
+  4. Add more solvent up to the ${fmt(vf)} mL calibration mark and mix thoroughly.<br>
+  <b>Result:</b> ${fmt(r.c2)} µg/mL solution is ready.</div>`});
+  html+=`<h3>Final Dilution Table</h3><div class="table-wrap"><table><thead><tr><th>Prepared From</th><th>Target Concentration (µg/mL)</th><th>Stock Solution to Take (mL)</th><th>Solvent / Diluent (approx. initial amount)</th><th>Make Up To Final Volume (mL)</th></tr></thead><tbody>`;
+  rows.forEach(r=>html+=`<tr><td>${esc(sourceName)}</td><td>${fmt(r.c2)}</td><td>${fmt(r.v1,5)}</td><td>${fmt(r.solvent,5)} ${solvent}</td><td>${fmt(vf)}</td></tr>`);
+  html+="</tbody></table></div><div class='warning'>The solvent value shown is only an approximate initial addition. The exact preparation instruction is to add diluent and make up to the volumetric flask calibration mark; do not treat the difference as an exact measured solvent volume.</div>";
   $("dilutionOutput").innerHTML=html;
-
- }catch(e){
-  $("dilutionOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
- }
-});
+ }catch(e){$("dilutionOutput").innerHTML=`<div class="warning">${esc(e.message)}</div>`}
+};
 
 // UV MANUAL TABLE
-function createRows(count){
- const body=$("uvRows");
- body.innerHTML="";
+function makeRows(n){$("uvRows").innerHTML="";for(let i=0;i<n;i++){$("uvRows").insertAdjacentHTML("beforeend",`<tr><td><input class="conc" type="number" step="any"></td><td><input class="rep" type="number" step="any"></td><td><input class="rep" type="number" step="any"></td><td><input class="rep" type="number" step="any"></td></tr>`)}}
+makeRows(6);
+$("createRowsBtn").onclick=()=>{let n=num("standardCount");if(!Number.isInteger(n)||n<2||n>30){alert("Enter 2 to 30 standards");return}makeRows(n)};
+function loadRows(data){makeRows(data.length);[...$("uvRows").rows].forEach((r,i)=>{r.querySelector(".conc").value=data[i].concentration;r.querySelectorAll(".rep").forEach((el,j)=>el.value=data[i].readings[j]??"")});$("standardCount").value=data.length}
+function getData(){let d=[...$("uvRows").rows].map(r=>({concentration:Number(r.querySelector(".conc").value),readings:[...r.querySelectorAll(".rep")].map(x=>x.value.trim()).filter(x=>x!=="").map(Number)}));if(d.length<2||d.some(x=>!Number.isFinite(x.concentration)||x.concentration<=0||x.readings.length<2||x.readings.some(y=>!Number.isFinite(y)||y<0)))throw Error("Enter a concentration and at least two valid replicate readings for every standard.");return d}
 
- for(let i=0;i<count;i++){
-  const tr=document.createElement("tr");
-
-  tr.innerHTML=`
-   <td><input type="number" step="any" class="uv-conc" placeholder="Concentration"></td>
-   <td><input type="number" step="any" class="uv-a1" placeholder="Abs 1"></td>
-   <td><input type="number" step="any" class="uv-a2" placeholder="Abs 2"></td>
-   <td><input type="number" step="any" class="uv-a3" placeholder="Abs 3"></td>`;
-
-  body.appendChild(tr);
- }
-}
-
-$("createRowsBtn").addEventListener("click",()=>{
- const count=Number($("standardCount").value);
-
- if(!Number.isInteger(count)||count<2||count>30){
-  alert("Enter a number of standards between 2 and 30.");
-  return;
- }
-
- createRows(count);
-});
-
-createRows(6);
-
-function readManualData(){
- const rows=[...$("uvRows").querySelectorAll("tr")];
-
- const data=rows.map(row=>({
-  concentration:Number(row.querySelector(".uv-conc").value),
-  a1:Number(row.querySelector(".uv-a1").value),
-  a2:Number(row.querySelector(".uv-a2").value),
-  a3:Number(row.querySelector(".uv-a3").value)
- }));
-
- if(data.length<2||data.some(d=>
-  ![d.concentration,d.a1,d.a2,d.a3].every(Number.isFinite)||
-  d.concentration<=0||d.a1<0||d.a2<0||d.a3<0
-  )){
-  throw Error("Complete every concentration and all three absorbance readings. Concentrations must be positive and absorbances cannot be negative.");
- }
-
- return data;
-}
-
-// EXCEL / CSV UPLOAD
-$("readExcelBtn").addEventListener("click",async()=>{
- const file=$("excelFile").files[0];
-
- if(!file){
-  alert("Select an Excel or CSV file first.");
-  return;
- }
-
+// PDF AUTO EXTRACTION — Sample Name concentration + Abs column
+$("readPdfBtn").onclick=async()=>{
+ let file=$("pdfFile").files[0];if(!file){alert("Select a PDF report.");return}
  try{
-  if(typeof XLSX==="undefined"){
-   throw Error("Excel reader library did not load. Check your internet connection and reload.");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  let pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,items=[];
+  for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),c=await page.getTextContent();items.push(...c.items.map(x=>({text:x.str.trim(),x:x.transform[4],y:x.transform[5]})).filter(x=>x.text))}
+  let lines=[];items.sort((a,b)=>b.y-a.y||a.x-b.x).forEach(it=>{let l=lines.find(z=>Math.abs(z.y-it.y)<2.5);if(!l){l={y:it.y,items:[]};lines.push(l)}l.items.push(it)});
+  let header=lines.find(l=>/sample/i.test(l.items.map(x=>x.text).join(" "))&&/abs/i.test(l.items.map(x=>x.text).join(" ")));
+  if(!header)throw Error("Could not identify Sample Name and Abs columns in this PDF.");
+  let absItem=header.items.find(x=>/^abs\.?$/i.test(x.text)||/absorbance/i.test(x.text)),sampleItem=header.items.find(x=>/sample/i.test(x.text));
+  if(!absItem||!sampleItem)throw Error("Could not locate the Abs and Sample Name headings.");
+  let groups=new Map();
+  for(let l of lines){if(l.y>=header.y)continue;let ordered=l.items.sort((a,b)=>a.x-b.x),sample=ordered.filter(x=>x.x>=sampleItem.x-5).map(x=>x.text).join("").trim(),match=sample.match(/^(\d+(?:\.\d+)?)[a-z]{0,5}$/i);if(!match)continue;
+   let c=Number(match[1]),abs=ordered.filter(x=>x.x>=absItem.x-5&&x.x<sampleItem.x-5).map(x=>Number(x.text)).filter(x=>Number.isFinite(x)&&x>=0&&x<=3);
+   if(abs.length){if(!groups.has(c))groups.set(c,[]);groups.get(c).push(abs[abs.length-1])}
   }
+  let data=[...groups.entries()].sort((a,b)=>a[0]-b[0]).map(([concentration,readings])=>({concentration,readings}));
+  if(data.length<2)throw Error("Could not extract enough concentration groups. Please use Excel or manual entry and check the original PDF.");
+  loadRows(data);$("pdfStatus").innerHTML=`<div class="result">Automatically imported ${data.length} concentration groups. All detected readings are retained; verify them against the PDF before analysis.</div>`;
+ }catch(e){$("pdfStatus").innerHTML=`<div class="warning">${esc(e.message)}</div>`}
+};
 
-  const buffer=await file.arrayBuffer();
-  const workbook=XLSX.read(buffer,{type:"array"});
-  const sheet=workbook.Sheets[workbook.SheetNames[0]];
-  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:""});
+// EXCEL IMPORT
+$("readExcelBtn").onclick=async()=>{
+ let f=$("excelFile").files[0];if(!f){alert("Select an Excel or CSV file");return}
+ try{let wb=XLSX.read(await f.arrayBuffer(),{type:"array"}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""}),h=rows[0].map(x=>String(x).toLowerCase()),find=arr=>h.findIndex(x=>arr.some(k=>x.includes(k)));
+ let ci=find(["concentration","conc"]),a=find(["absorbance 1","abs 1","abs1"]),b=find(["absorbance 2","abs 2","abs2"]),c=find(["absorbance 3","abs 3","abs3"]);if([ci,a,b,c].some(x=>x<0)){ci=0;a=1;b=2;c=3}
+ let d=rows.slice(1).map(r=>({concentration:Number(r[ci]),readings:[r[a],r[b],r[c]].filter(x=>x!==""&&x!==null).map(Number)})).filter(x=>x.concentration>0&&x.readings.length>=2&&x.readings.every(Number.isFinite));
+ if(d.length<2)throw Error("Could not find at least two complete concentration groups.");loadRows(d);$("uploadStatus").innerHTML=`<div class="result">Imported ${d.length} concentration groups. Review the data before calculating.</div>`;
+ }catch(e){$("uploadStatus").innerHTML=`<div class="warning">${esc(e.message)}</div>`}
+};
 
-  if(matrix.length<2)throw Error("The selected sheet does not contain enough data.");
-
-  const headers=matrix[0].map(x=>String(x).toLowerCase().trim());
-
-  const findHeader=terms=>headers.findIndex(h=>terms.some(t=>h.includes(t)));
-
-  let ci=findHeader(["concentration","conc"]);
-  let a1i=findHeader(["absorbance 1","abs 1","abs1","reading 1","replicate 1"]);
-  let a2i=findHeader(["absorbance 2","abs 2","abs2","reading 2","replicate 2"]);
-  let a3i=findHeader(["absorbance 3","abs 3","abs3","reading 3","replicate 3"]);
-
-  if([ci,a1i,a2i,a3i].some(x=>x<0)){
-   ci=0;a1i=1;a2i=2;a3i=3;
-  }
-
-  const imported=[];
-
-  for(let i=1;i<matrix.length;i++){
-   const row=matrix[i];
-   const vals=[row[ci],row[a1i],row[a2i],row[a3i]].map(v=>Number(v));
-
-   if(vals.every(Number.isFinite)&&vals[0]>0&&vals.slice(1).every(x=>x>=0)){
-    imported.push({
-     concentration:vals[0],
-     a1:vals[1],
-     a2:vals[2],
-     a3:vals[3]
-    });
-   }
-  }
-
-  if(imported.length<2){
-   throw Error("Could not identify at least two complete rows. Use columns: Concentration, Absorbance 1, Absorbance 2, Absorbance 3.");
-  }
-
-  if(imported.length>30)throw Error("This version supports up to 30 calibration standards.");
-
-  createRows(imported.length);
-
-  const trs=[...$("uvRows").querySelectorAll("tr")];
-
-  imported.forEach((d,i)=>{
-   trs[i].querySelector(".uv-conc").value=d.concentration;
-   trs[i].querySelector(".uv-a1").value=d.a1;
-   trs[i].querySelector(".uv-a2").value=d.a2;
-   trs[i].querySelector(".uv-a3").value=d.a3;
-  });
-
-  $("standardCount").value=imported.length;
-
-  $("uploadStatus").innerHTML=`
-   <div class="result">
-    Imported ${imported.length} standards from ${cleanHTML(file.name)}. Review the values and click Calculate UV Calibration.
-   </div>`;
-
- }catch(e){
-  $("uploadStatus").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
- }
-});
-
-// PDF TEXT EXTRACTION
-$("readPdfBtn").addEventListener("click",async()=>{
- const file=$("pdfFile").files[0];
-
- if(!file){
-  alert("Select a PDF file first.");
-  return;
- }
-
- try{
-  if(!window.pdfjsLib)throw Error("PDF reader library did not load.");
-
-  const buffer=await file.arrayBuffer();
-  const pdf=await pdfjsLib.getDocument({data:buffer}).promise;
-  let text="";
-
-  for(let i=1;i<=pdf.numPages;i++){
-   const page=await pdf.getPage(i);
-   const content=await page.getTextContent();
-   text+=content.items.map(item=>item.str).join(" ")+"\n";
-  }
-
-  $("pdfText").value=text;
-
-  $("uploadStatus").innerHTML=`
-   <div class="result">PDF text extracted from ${pdf.numPages} page(s). Review the text before attempting data import.</div>`;
-
- }catch(e){
-  $("uploadStatus").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
- }
-});
-
-// BEST-EFFORT PDF DATA IMPORT
-$("importPdfBtn").addEventListener("click",()=>{
- const text=$("pdfText").value.trim();
-
- if(!text){
-  alert("Extract PDF text first.");
-  return;
- }
-
- const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- const imported=[];
-
- lines.forEach(line=>{
-  const nums=line.match(/-?\d+(?:\.\d+)?/g);
-
-  if(nums&&nums.length>=4){
-   const vals=nums.map(Number);
-   if(vals.slice(0,4).every(Number.isFinite)&&vals[0]>0&&vals.slice(1,4).every(x=>x>=0)){
-    imported.push({
-     concentration:vals[0],
-     a1:vals[1],
-     a2:vals[2],
-     a3:vals[3]
-    });
-   }
-  }
- });
-
- if(imported.length<2||imported.length>30){
-  $("uploadStatus").innerHTML=`
-   <div class="warning">
-    Automatic import could not confidently identify at least two triplicate rows in this PDF. Please enter the readings manually or arrange the data in the recommended Excel format.
-   </div>`;
-  return;
- }
-
- createRows(imported.length);
-
- const trs=[...$("uvRows").querySelectorAll("tr")];
-
- imported.forEach((d,i)=>{
-  trs[i].querySelector(".uv-conc").value=d.concentration;
-  trs[i].querySelector(".uv-a1").value=d.a1;
-  trs[i].querySelector(".uv-a2").value=d.a2;
-  trs[i].querySelector(".uv-a3").value=d.a3;
- });
-
- $("standardCount").value=imported.length;
-
- $("uploadStatus").innerHTML=`
-  <div class="warning">
-   ${imported.length} possible triplicate rows were imported. PDF layouts can produce incorrect matches, so verify every value against the original report before calculating.
-  </div>`;
-});
-
-// REGRESSION CALCULATION
-function calculateRegression(data){
- const n=data.length;
-
- const xs=data.map(d=>d.concentration);
- const ys=data.map(d=>(d.a1+d.a2+d.a3)/3);
-
- const meanX=xs.reduce((a,b)=>a+b,0)/n;
- const meanY=ys.reduce((a,b)=>a+b,0)/n;
-
- const ssXX=xs.reduce((s,x)=>s+(x-meanX)**2,0);
-
- if(ssXX===0)throw Error("Concentrations must not all be identical.");
-
- const slope=xs.reduce((s,x,i)=>s+(x-meanX)*(ys[i]-meanY),0)/ssXX;
- const intercept=meanY-slope*meanX;
-
- const ssTot=ys.reduce((s,y)=>s+(y-meanY)**2,0);
- const ssRes=ys.reduce((s,y,i)=>s+(y-(slope*xs[i]+intercept))**2,0);
-
- const r2=ssTot===0?NaN:1-ssRes/ssTot;
-
- const processed=data.map((d,i)=>{
-  const mean=ys[i];
-
-  const variance=(
-   (d.a1-mean)**2+
-   (d.a2-mean)**2+
-   (d.a3-mean)**2
-  )/2;
-
-  return {
-   concentration:d.concentration,
-   mean:mean,
-   sd:Math.sqrt(variance),
-   predicted:slope*d.concentration+intercept,
-   residual:mean-(slope*d.concentration+intercept)
-  };
- });
-
- return {processed,slope,intercept,r2};
+// REGRESSION, SD AND RSD
+function regression(data){
+ let x=data.map(d=>d.concentration),y=data.map(d=>d.readings.reduce((a,b)=>a+b,0)/d.readings.length),n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n,ssx=x.reduce((s,v)=>s+(v-mx)**2,0);
+ if(!ssx)throw Error("Concentrations must not all be identical.");
+ let slope=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/ssx,intercept=my-slope*mx,total=y.reduce((s,v)=>s+(v-my)**2,0),res=y.reduce((s,v,i)=>s+(v-(slope*v+intercept))**2,0);
+ // Correct residual calculation against x-values:
+ res=y.reduce((s,v,i)=>s+(v-(slope*x[i]+intercept))**2,0);
+ let r2=total?1-res/total:NaN;
+ let processed=data.map((d,i)=>{let mean=y[i],sd=d.readings.length>1?Math.sqrt(d.readings.reduce((s,v)=>s+(v-mean)**2,0)/(d.readings.length-1)):NaN;return {...d,mean,sd,rsd:mean?sd/mean*100:NaN,predicted:slope*x[i]+intercept,residual:mean-(slope*x[i]+intercept)}});
+ return {processed,slope,intercept,r2}
 }
-
-// DISPLAY UV RESULTS
-function showUVResults(data,stats){
- uvData=data;
- uvRegression=stats;
-
- $("uvOutput").innerHTML=`
- <div class="result">
-  <h3>UV Calibration Results</h3>
-  <strong>Regression equation:</strong><br>
-  y = ${fmt(stats.slope,6)}x ${stats.intercept>=0?"+":"−"} ${fmt(Math.abs(stats.intercept),6)}<br><br>
-  <strong>Slope:</strong> ${fmt(stats.slope,6)}<br>
-  <strong>Intercept:</strong> ${fmt(stats.intercept,6)}<br>
-  <strong>R²:</strong> ${Number.isFinite(stats.r2)?fmt(stats.r2,6):"Not calculable"}<br>
-  <strong>Number of standards:</strong> ${data.length}
- </div>
-
- <h3>Concentration and Mean Absorbance</h3>
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>Concentration (µg/mL)</th>
-     <th>Mean Absorbance (AU)</th>
-    </tr>
-   </thead>
-   <tbody>
-    ${data.map(d=>`
-     <tr>
-      <td>${fmt(d.concentration)}</td>
-      <td>${fmt(d.mean,6)}</td>
-     </tr>`).join("")}
-   </tbody>
-  </table>
- </div>
-
- <div class="warning">
-  The mean absorbance of the three replicate readings is used for regression. R² alone does not establish method linearity. Review the calibration range, residuals, replicate variation and applicable validation criteria.
- </div>`;
-
- $("chartArea").style.display="block";
-
- drawCalibrationChart(data,stats);
+function showResults(r){
+ uvData=r.processed;uvStats={slope:r.slope,intercept:r.intercept,r2:r.r2};
+ $("uvOutput").innerHTML=`<div class="result"><h3>Calibration Results</h3><b>Equation:</b> y = ${fmt(r.slope,6)}x ${r.intercept>=0?"+":"−"} ${fmt(Math.abs(r.intercept),6)}<br><b>Slope:</b> ${fmt(r.slope,6)}<br><b>Intercept:</b> ${fmt(r.intercept,6)}<br><b>R²:</b> ${fmt(r.r2,6)}</div>
+ <h3>Concentration and Mean Absorbance</h3><div class="table-wrap"><table><thead><tr><th>Concentration (µg/mL)</th><th>Mean Absorbance (AU)</th></tr></thead><tbody>${r.processed.map(d=>`<tr><td>${fmt(d.concentration)}</td><td>${fmt(d.mean,6)}</td></tr>`).join("")}</tbody></table></div>
+ <h3>Replicate Precision Audit</h3><div class="table-wrap"><table><thead><tr><th>Concentration</th><th>Readings retained</th><th>SD</th><th>%RSD</th><th>Justification</th></tr></thead><tbody>${r.processed.map(d=>`<tr><td>${fmt(d.concentration)}</td><td>${d.readings.length}</td><td>${fmt(d.sd,6)}</td><td>${fmt(d.rsd,3)}%</td><td>All detected readings retained; no arbitrary deletion</td></tr>`).join("")}</tbody></table></div>
+ <div class="result"><b>Why were readings retained?</b><br>The software does not choose readings merely because they improve R². All detected valid readings are retained, and mean, SD and %RSD are reported. A replicate may only be excluded after documented review under a predefined, justified procedure (such as a confirmed instrument or transcription error). The software does not automatically declare a statistical outlier.</div>
+ <div class="warning">R² alone does not prove linearity. Review residuals, precision, calibration range and applicable validation criteria. Do not reject a reading simply because it reduces R².</div>`;
+ $("chartArea").style.display="block";drawChart(r.processed,uvStats)
 }
-
-// PROFESSIONAL GRAPH
-function drawCalibrationChart(data,stats){
- if(typeof Chart==="undefined"){
-  $("uvOutput").innerHTML+=`
-   <div class="warning">Chart library did not load. Check your internet connection and reload.</div>`;
-  return;
- }
-
- if(chart)chart.destroy();
-
- const sorted=[...data].sort((a,b)=>a.concentration-b.concentration);
-
- const minX=sorted[0].concentration;
- const maxX=sorted[sorted.length-1].concentration;
- const pad=(maxX-minX)*0.05||1;
-
- chart=new Chart($("calibrationChart"),{
-  type:"scatter",
-  data:{
-   datasets:[
-    {
-     label:"Mean experimental absorbance",
-     data:sorted.map(d=>({x:d.concentration,y:d.mean})),
-     showLine:false,
-     pointRadius:6,
-     pointHoverRadius:8,
-     pointBackgroundColor:"#087e8b",
-     pointBorderColor:"#ffffff",
-     pointBorderWidth:2
-    },
-    {
-     label:"Linear regression",
-     data:[
-      {x:minX-pad,y:stats.slope*(minX-pad)+stats.intercept},
-      {x:maxX+pad,y:stats.slope*(maxX+pad)+stats.intercept}
-     ],
-     type:"line",
-     showLine:true,
-     pointRadius:0,
-     borderColor:"#e07a35",
-     borderWidth:2.5,
-     tension:0
-    }
-   ]
-  },
-  options:{
-   responsive:true,
-   maintainAspectRatio:false,
-   devicePixelRatio:3,
-   animation:false,
-   plugins:{
-    title:{
-     display:true,
-     text:"UV Calibration Curve",
-     color:"#102b46",
-     font:{size:19,weight:"bold"},
-     padding:{top:12,bottom:20}
-    },
-    legend:{
-     display:true,
-     position:"bottom",
-     labels:{usePointStyle:true,padding:18}
-    },
-    tooltip:{
-     callbacks:{
-      label:ctx=>`Concentration: ${ctx.parsed.x.toFixed(4)}, Absorbance: ${ctx.parsed.y.toFixed(6)}`
-     }
-    },
-    subtitle:{
-     display:true,
-     text:`y = ${stats.slope.toFixed(6)}x ${stats.intercept>=0?"+":"−"} ${Math.abs(stats.intercept).toFixed(6)}     R² = ${Number.isFinite(stats.r2)?stats.r2.toFixed(6):"N/A"}`,
-     color:"#334d62",
-     font:{size:12,weight:"bold"},
-     padding:{bottom:12}
-    }
-   },
-   scales:{
-    x:{
-     type:"linear",
-     title:{
-      display:true,
-      text:"Concentration (µg/mL)",
-      font:{size:14,weight:"bold"},
-      color:"#102b46"
-     },
-     grid:{color:"#e8eef3"},
-     ticks:{color:"#334d62"}
-    },
-    y:{
-     title:{
-      display:true,
-      text:"Mean Absorbance (AU)",
-      font:{size:14,weight:"bold"},
-      color:"#102b46"
-     },
-     beginAtZero:true,
-     grid:{color:"#e8eef3"},
-     ticks:{color:"#334d62"}
-    }
-   }
-  }
- });
+function drawChart(data,s){
+ if(chart)chart.destroy();let d=[...data].sort((a,b)=>a.concentration-b.concentration),min=d[0].concentration,max=d[d.length-1].concentration,pad=(max-min)*.05||1;
+ chart=new Chart($("calibrationChart"),{type:"scatter",data:{datasets:[{label:"Mean experimental absorbance",data:d.map(x=>({x:x.concentration,y:x.mean})),pointRadius:6,backgroundColor:"#55eff0",borderColor:"#ffffff",borderWidth:1},{label:"Linear regression",type:"line",data:[{x:min-pad,y:s.slope*(min-pad)+s.intercept},{x:max+pad,y:s.slope*(max+pad)+s.intercept}],pointRadius:0,borderColor:"#f0a45b",borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,devicePixelRatio:3,animation:false,plugins:{title:{display:true,text:"UV Calibration Curve",color:"#eafaff",font:{size:18}},legend:{labels:{color:"#d9f2ff"}},subtitle:{display:true,text:`y = ${s.slope.toFixed(6)}x ${s.intercept>=0?"+":"−"} ${Math.abs(s.intercept).toFixed(6)} | R² = ${s.r2.toFixed(6)}`,color:"#bcecf4"}},scales:{x:{type:"linear",title:{display:true,text:"Concentration (µg/mL)",color:"#d9f2ff"},ticks:{color:"#d9f2ff"},grid:{color:"#ffffff18"}},y:{beginAtZero:true,title:{display:true,text:"Mean Absorbance (AU)",color:"#d9f2ff"},ticks:{color:"#d9f2ff"},grid:{color:"#ffffff18"}}}}})
 }
+$("calculateUVBtn").onclick=()=>{try{showResults(regression(getData()))}catch(e){$("uvOutput").innerHTML=`<div class="warning">${esc(e.message)}</div>`;$("chartArea").style.display="none"}};
 
-// CALCULATE UV
-$("calculateUVBtn").addEventListener("click",()=>{
- try{
-  if(typeof Chart==="undefined")throw Error("Chart library is not loaded. Check your internet connection.");
-
-  const raw=readManualData();
-  const regression=calculateRegression(raw);
-
-  showUVResults(regression.processed,{
-   slope:regression.slope,
-   intercept:regression.intercept,
-   r2:regression.r2
-  });
-
- }catch(e){
-  $("uvOutput").innerHTML=`<div class="warning">${cleanHTML(e.message)}</div>`;
-  $("chartArea").style.display="none";
- }
-});
-
-// PNG EXPORT
-$("pngBtn").addEventListener("click",()=>{
- if(!chart)return;
-
- const link=document.createElement("a");
- link.download="DilutionXpert_UV_Calibration.png";
- link.href=$("calibrationChart").toDataURL("image/png",1);
- link.click();
-});
-
-// EXCEL EXPORT
-$("excelBtn").addEventListener("click",()=>{
- if(!uvData.length||!uvRegression)return;
-
- if(typeof XLSX==="undefined"){
-  alert("Excel export library is unavailable.");
-  return;
- }
-
- const rows=uvData.map(d=>({
-  "Concentration (µg/mL)":d.concentration,
-  "Mean Absorbance (AU)":d.mean,
-  "Standard Deviation":d.sd,
-  "Predicted Absorbance":d.predicted,
-  "Residual":d.residual
- }));
-
- const ws=XLSX.utils.json_to_sheet(rows);
- const wb=XLSX.utils.book_new();
-
- XLSX.utils.book_append_sheet(wb,ws,"Calibration Results");
-
- const summary=[
-  ["Parameter","Value"],
-  ["Regression equation",`y = ${uvRegression.slope}x + ${uvRegression.intercept}`],
-  ["Slope",uvRegression.slope],
-  ["Intercept",uvRegression.intercept],
-  ["R-squared",uvRegression.r2],
-  ["Number of standards",uvData.length]
- ];
-
- const ws2=XLSX.utils.aoa_to_sheet(summary);
-
- XLSX.utils.book_append_sheet(wb,ws2,"Regression Summary");
-
- XLSX.writeFile(wb,"DilutionXpert_UV_Results.xlsx");
-});
-
-// PDF REPORT
-$("pdfReportBtn").addEventListener("click",()=>{
- if(!uvData.length||!uvRegression)return;
-
- if(!window.jspdf){
-  alert("PDF library is unavailable. Check your internet connection.");
-  return;
- }
-
- const {jsPDF}=window.jspdf;
- const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-
- let y=18;
-
- doc.setFontSize(19);
- doc.setTextColor(16,43,70);
- doc.text("DilutionXpert",15,y);
-
- y+=9;
-
- doc.setFontSize(11);
- doc.setTextColor(80,100,115);
- doc.text("UV Calibration Curve Analysis Report",15,y);
-
- y+=12;
-
- doc.setFontSize(11);
- doc.setTextColor(30,50,70);
-
- doc.text(`Regression equation: y = ${uvRegression.slope.toFixed(6)}x + ${uvRegression.intercept.toFixed(6)}`,15,y);
- y+=7;
-
- doc.text(`Slope: ${uvRegression.slope.toFixed(6)}`,15,y);
- y+=7;
-
- doc.text(`Intercept: ${uvRegression.intercept.toFixed(6)}`,15,y);
- y+=7;
-
- doc.text(`R-squared: ${Number.isFinite(uvRegression.r2)?uvRegression.r2.toFixed(6):"N/A"}`,15,y);
- y+=7;
-
- doc.text(`Number of standards: ${uvData.length}`,15,y);
- y+=10;
-
- doc.setFontSize(12);
- doc.text("Concentration and Mean Absorbance",15,y);
- y+=7;
-
- doc.setFontSize(9);
- doc.text("Concentration (µg/mL)",18,y);
- doc.text("Mean Absorbance (AU)",110,y);
- y+=6;
-
- doc.setDrawColor(180,195,205);
- doc.line(15,y-4,195,y-4);
-
- uvData.forEach(d=>{
-  if(y>265){
-   doc.addPage();
-   y=20;
-  }
-
-  doc.text(fmt(d.concentration),25,y);
-  doc.text(fmt(d.mean,6),118,y);
-  y+=7;
- });
-
- y+=8;
-
- if(y>225){
-  doc.addPage();
-  y=20;
- }
-
- const image=$("calibrationChart").toDataURL("image/png",1);
-
- doc.addImage(image,"PNG",15,y,180,95);
-
- doc.save("DilutionXpert_UV_Calibration_Report.pdf");
-});
-
+// EXPORTS
+$("pngBtn").onclick=()=>{if(!chart)return;let a=document.createElement("a");a.download="dilutionXpert_Calibration_600dpi.png";a.href=$("calibrationChart").toDataURL("image/png",1);a.click()};
+$("excelBtn").onclick=()=>{if(!uvData.length)return;let wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(uvData.map(d=>({"Concentration (µg/mL)":d.concentration,"Mean Absorbance (AU)":d.mean,"Replicate readings":d.readings.join("; "),"SD":d.sd,"%RSD":d.rsd,"Predicted absorbance":d.predicted,"Residual":d.residual})));XLSX.utils.book_append_sheet(wb,ws,"Calibration");XLSX.writeFile(wb,"dilutionXpert_Calibration.xlsx")};
+$("pdfReportBtn").onclick=()=>{
+ if(!chart||!uvData.length)return;
+ const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+ doc.setFontSize(18);doc.text("dilutionXpert",15,17);doc.setFontSize(11);doc.text("UV Calibration Curve Report",15,26);
+ doc.text(`Slope: ${uvStats.slope.toFixed(6)}`,15,38);doc.text(`Intercept: ${uvStats.intercept.toFixed(6)}`,15,45);doc.text(`R-squared: ${uvStats.r2.toFixed(6)}`,15,52);
+ let y=66;doc.text("Concentration (µg/mL)",18,y);doc.text("Mean Absorbance (AU)",110,y);y+=8;
+ uvData.forEach(d=>{if(y>270){doc.addPage();y=20}doc.text(fmt(d.concentration),25,y);doc.text(fmt(d.mean,6),118,y);y+=7});
+ // Dedicated landscape page for a large, readable graph suitable for thesis insertion.
+ doc.addPage("a4","landscape");doc.setFontSize(16);doc.text("UV Calibration Curve",15,16);
+ const image=$("calibrationChart").toDataURL("image/png",1);doc.addImage(image,"PNG",12,24,273,165,undefined,"FAST");
+ doc.setFontSize(10);doc.text(`y = ${uvStats.slope.toFixed(6)}x ${uvStats.intercept>=0?"+":"−"} ${Math.abs(uvStats.intercept).toFixed(6)}    R² = ${uvStats.r2.toFixed(6)}`,15,198);
+ doc.save("dilutionXpert_Thesis_Calibration_Report.pdf")
+};
 </script>
 </body>
 </html>
